@@ -2348,6 +2348,7 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
    so the last quote of one passage never butts against the first quote of
    the next. Rails holding an aside-box keep it at the top. */
 #kesai .grid > .article-rail:not(:has(.aside-box)) { justify-content: space-around; }
+.rail-fig .figcaption { margin-top: 8px; }
 
 
 /* ==========================================================================
@@ -3127,6 +3128,7 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 
 /* ---- Photo of the Quarter: the winner, the runners-up, the next vote ---- */
 .ph-3-4 { aspect-ratio: 3 / 4; }
+.ph-3-2 { aspect-ratio: 3 / 2; }
 .ph-2-3 { aspect-ratio: 2 / 3; }
 .photo-lede { max-width: 46em; }
 .collage-fig { margin: -20px 0 0; }
@@ -3558,7 +3560,8 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .promo-facts {
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
+  align-content: center;
   gap: 22px 20px;
   padding-left: 32px;
   border-left: 1px solid rgba(255, 255, 255, 0.24);
@@ -3582,11 +3585,12 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 }
 @media (max-width: 900px) {
   .promo { grid-template-columns: 1fr; gap: 28px; }
-  .promo-facts { padding-left: 0; padding-top: 24px; border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.24); }
+  .promo-facts { padding-left: 0; padding-top: 24px; border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.24); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 620px) {
   .promo { padding: 28px 22px; }
   .promo-facts dd { font-size: 20px; }
+  .promo-facts { grid-template-columns: 1fr; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .promo-btn { transition: none; }
