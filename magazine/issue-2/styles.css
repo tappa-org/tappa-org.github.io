@@ -3129,6 +3129,9 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 /* ---- Photo of the Quarter: the winner, the runners-up, the next vote ---- */
 .ph-3-4 { aspect-ratio: 3 / 4; }
 .ph-3-2 { aspect-ratio: 3 / 2; }
+.ph-video { background: #000; }
+.ph-video > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature-body .fig-video { margin: 28px 0 32px; }
 .ph-2-3 { aspect-ratio: 2 / 3; }
 .photo-lede { max-width: 46em; }
 .collage-fig { margin: -20px 0 0; }

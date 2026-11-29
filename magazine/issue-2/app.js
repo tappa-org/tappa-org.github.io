@@ -438,7 +438,7 @@
     var closeBtn = document.getElementById('lightbox-close');
 
     // every figure image except the live canvas and the deliberately empty slot
-    var frames = document.querySelectorAll('figure .ph:not(.gp-stage):not(.ph-empty)');
+    var frames = document.querySelectorAll('figure .ph:not(.gp-stage):not(.ph-empty):not(.ph-video)');
 
     [].forEach.call(frames, function (frame) {
       var zoom = document.createElement('button');
