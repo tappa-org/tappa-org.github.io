@@ -334,6 +334,16 @@ a { color: inherit; }
 .teaser:hover .teaser-title,
 .teaser:focus-visible .teaser-title { color: var(--mint); }
 
+/* two short teasers side by side under one rule */
+.teaser-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+.teaser-pair > .teaser,
+.teaser-pair > .teaser:first-child { border-top: none; padding-top: 14px; }
+
 /* --------------------------------------------------------------------------
    Contents band
    -------------------------------------------------------------------------- */
@@ -2120,12 +2130,12 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
 
 .qa-part {
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--accent-deep);
-  margin: 36px 0 10px;
+  margin: 44px 0 12px;
 }
 .feature-body .qa-part:first-child { margin-top: 0; }
 
@@ -2137,6 +2147,7 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
 }
 
 .qa-note { color: var(--muted); }
+.ed-insert { font-style: italic; color: var(--muted); }
 
 .pullquote-credit {
   font-family: var(--sans);
@@ -3651,6 +3662,14 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   margin-bottom: 2px;
 }
 .talk-list .arrow-link { pointer-events: auto; }
+/* with six recordings the list card takes a row of its own, in two columns */
+.cards-3 > .talk-list-wide { grid-column: 1 / -1; }
+.talk-list-wide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.talk-list-wide li:nth-child(2) { padding-top: 0; }
+@media (max-width: 620px) {
+  .talk-list-wide ul { grid-template-columns: 1fr; }
+  .talk-list-wide li:nth-child(2) { padding-top: 8px; }
+}
 
 /* ---- What's On: the one date nobody knows yet ---- */
 .cal-deadline {
