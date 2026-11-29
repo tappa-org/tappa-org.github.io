@@ -69,6 +69,28 @@
   })();
 
   /* ------------------------------------------------------------------
+     Who answered — a pie slice and its legend line light up together
+     ------------------------------------------------------------------ */
+  (function pies() {
+    [].forEach.call(document.querySelectorAll('.pie-block'), function (block) {
+      var parts = block.querySelectorAll('.pie-slice, .pie-legend li');
+      function hot(i) {
+        block.classList.toggle('is-hot', i !== null);
+        [].forEach.call(parts, function (el) {
+          el.classList.toggle('is-hot', i !== null && el.getAttribute('data-i') === i);
+        });
+      }
+      [].forEach.call(parts, function (el) {
+        var i = el.getAttribute('data-i');
+        el.addEventListener('pointerenter', function () { hot(i); });
+        el.addEventListener('pointerleave', function () { hot(null); });
+        el.addEventListener('focus', function () { hot(i); });
+        el.addEventListener('blur', function () { hot(null); });
+      });
+    });
+  })();
+
+  /* ------------------------------------------------------------------
      Cover — a drifting field of sampled curves
      ------------------------------------------------------------------ */
   (function coverField() {

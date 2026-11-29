@@ -3314,8 +3314,8 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .pie-block-wide { grid-column: 1 / -1; }
 .pie-block-wide .pie-legend {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 24px;
+  grid-template-columns: repeat(2, max-content);
+  gap: 4px 40px;
 }
 .pie-title {
   grid-column: 1 / -1;
@@ -3330,7 +3330,15 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .pie {
   width: 116px;
   height: 116px;
-  border-radius: 50%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(60, 30, 5, 0.2));
+}
+.pie-slice { transition: transform 0.2s ease, opacity 0.2s ease; }
+.pie-block.is-hot .pie-slice { opacity: 0.42; }
+.pie-block .pie-slice.is-hot {
+  opacity: 1;
+  transform: translate(var(--dx), var(--dy));
+  filter: drop-shadow(0 2px 3px rgba(40, 20, 0, 0.35));
 }
 .pie-legend {
   list-style: none;
@@ -3345,8 +3353,18 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   color: var(--muted-2);
   min-width: 0;
 }
-.pie-legend li { display: flex; align-items: center; gap: 6px; }
-.pie-legend i { width: 11px; height: 11px; flex: 0 0 auto; }
+.pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 6px;
+  margin-left: -6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.pie-legend li.is-hot { background: rgba(223, 172, 79, 0.26); color: var(--ink); }
+.pie-legend li:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pie-legend i { width: 11px; height: 11px; flex: 0 0 auto; transition: transform 0.2s ease; }
+.pie-legend li.is-hot i { transform: scale(1.3); }
 .pie-legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
   .brief-band { grid-template-columns: 1fr; }
@@ -3356,7 +3374,7 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   .brief-pies { grid-template-columns: 1fr; gap: 18px; }
   .pie-block { grid-template-columns: 96px minmax(0, 1fr); }
   .pie { width: 96px; height: 96px; }
-  .pie-block-wide .pie-legend { grid-template-columns: 1fr; }
+  .pie-block-wide .pie-legend { grid-template-columns: max-content; }
 }
 
 .stats-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3372,6 +3390,72 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 @media (max-width: 720px) {
   .chart-labelled .chart-key { display: flex; }
   .chart-labelled .seg-name { display: none; }
+}
+
+/* figure 3: postponing, women beside men, as shares of each group */
+.chart-labelled .chart-key.chart-key-keep { display: flex; }
+.chart-key .col-w-key { background: #8B4800; }
+.chart-key .col-m-key { background: #DFAC4F; }
+.colchart { margin-top: 10px; }
+.colplot,
+.colaxis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 20px;
+}
+.colplot {
+  height: 180px;
+  border-bottom: 1px solid var(--ink);
+  background: repeating-linear-gradient(to top, transparent 0 44px, var(--rule) 44px 45px);
+}
+.cols {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  height: 100%;
+}
+.col-bar {
+  position: relative;
+  display: block;
+  width: min(64px, 42%);
+  height: var(--h);
+  transition: height 0.85s cubic-bezier(.2,.7,.3,1);
+}
+.col-bar.col-w { background: #8B4800; }
+.col-bar.col-m { background: #DFAC4F; }
+.js .chart:not(.is-in) .col-bar { height: 0; }
+.col-v {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  bottom: 100%;
+  padding-bottom: 4px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.colaxis span {
+  padding-top: 8px;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+@media (max-width: 620px) {
+  .colplot, .colaxis { gap: 0 8px; }
+  .cols { gap: 4px; }
+  .col-v { font-size: 11.5px; }
+  .colaxis span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .col-bar, .pie-slice, .pie-legend li, .pie-legend i { transition: none; }
+  .js .chart:not(.is-in) .col-bar { height: var(--h); }
 }
 
 /* ---- KE:SAI fact box ---- */
