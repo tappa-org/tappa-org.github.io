@@ -3082,6 +3082,46 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   color: var(--ink);
   white-space: normal;
 }
+/* the vote: one button per photo, the chosen one marked */
+.vote-how {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--body-ink);
+  margin: 18px 0 6px;
+  max-width: 46em;
+}
+.vote-status {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 1.5em;
+  margin: 0 0 18px;
+  color: var(--accent-deep);
+}
+.vote-status[data-kind="error"] { color: #A3341F; }
+.vote-status-after { margin: 18px 0 6px; }
+.vote-btn {
+  flex: 0 0 auto;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent-deep);
+  background: transparent;
+  border: 1px solid var(--accent-deep);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.vote-btn:hover:not(:disabled),
+.vote-btn:focus-visible { background: var(--accent-deep); color: var(--paper); }
+.vote-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vote-btn:disabled { cursor: default; opacity: 0.55; }
+.photo-candidate.is-voted .vote-btn { background: var(--accent-deep); color: var(--paper); opacity: 1; }
+.photo-candidate.is-voted .ph { outline: 3px solid var(--accent); outline-offset: 3px; }
+.photo-candidate.is-voted .ph-badge { color: var(--paper); background: var(--accent-deep); }
+.photo-candidate .photo-meta { align-items: center; }
 .photo-candidate .photo-by {
   font-family: var(--sans);
   font-size: 12px;

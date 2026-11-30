@@ -885,4 +885,87 @@
     shuffleColumn('.tile-col-b');
   })();
 
+
+  // ---- Photo of the Quarter: one vote per browser, sent to the editors' sheet ----
+  (function photoVote() {
+    var box = document.getElementById('photo-vote');
+    if (!box) return;
+    var endpoint = box.getAttribute('data-endpoint') || '';
+    var closes = new Date(box.getAttribute('data-closes') || '');
+    var open = !(closes.getTime() <= Date.now());
+    var closesLabel = isNaN(closes) ? '' :
+      closes.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' });
+    var KEY = 'tappa-photo-vote-issue-02';
+    var figures = [].slice.call(box.querySelectorAll('.photo-candidate[data-photo]'));
+    var statuses = [].slice.call(box.querySelectorAll('.vote-status'));
+    var saved = read();
+    var busy = false;
+
+    function read() {
+      try { return JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { return null; }
+    }
+    function write(v) {
+      try { window.localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* private mode: vote still counts */ }
+    }
+    function newId() {
+      var bytes = new Uint8Array(12);
+      window.crypto.getRandomValues(bytes);
+      return [].map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    function say(msg, kind) {
+      statuses.forEach(function (s) {
+        s.textContent = msg;
+        if (kind) s.setAttribute('data-kind', kind); else s.removeAttribute('data-kind');
+      });
+    }
+    function render() {
+      var mine = saved && saved.photo;
+      figures.forEach(function (fig) {
+        var btn = fig.querySelector('.vote-btn');
+        var n = Number(fig.getAttribute('data-photo'));
+        var isMine = n === mine;
+        fig.classList.toggle('is-voted', isMine);
+        btn.setAttribute('aria-pressed', isMine ? 'true' : 'false');
+        btn.textContent = isMine ? 'Your vote ✓' : (open ? 'Vote' : 'Closed');
+        btn.disabled = busy || !open;
+      });
+    }
+    function send(n) {
+      if (!open || busy) return;
+      if (!endpoint) { say('Voting opens when the issue is out.', 'info'); return; }
+      var voter = (saved && saved.voter) || newId();
+      busy = true;
+      render();
+      say('Sending your vote…', 'info');
+      fetch(endpoint, { method: 'POST', body: JSON.stringify({ photo: n, voter: voter }) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            saved = { voter: voter, photo: n };
+            write(saved);
+            say('Thank you! Your vote for Photo ' + n + ' is in. You can change it until ' + closesLabel + '.', 'ok');
+          } else if (res && res.error === 'closed') {
+            open = false;
+            say('Voting has closed. The winner is revealed in the next issue.', 'info');
+          } else {
+            throw new Error(res && res.error);
+          }
+        })
+        .catch(function () {
+          say('Your vote could not be sent. Please try again in a moment.', 'error');
+        })
+        .then(function () { busy = false; render(); });
+    }
+
+    figures.forEach(function (fig) {
+      fig.querySelector('.vote-btn').addEventListener('click', function () {
+        send(Number(fig.getAttribute('data-photo')));
+      });
+    });
+
+    render();
+    if (!open) say('Voting has closed. The winner is revealed in the next issue.', 'info');
+    else if (saved && saved.photo) say('Your vote: Photo ' + saved.photo + '. You can change it until ' + closesLabel + '.', 'ok');
+  })();
+
 })();
