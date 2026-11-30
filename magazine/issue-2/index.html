@@ -1127,12 +1127,12 @@
             <div class="ph ph-1-1"><img src="../issue-1/images/photos/06-benches.jpg" alt="A meadow with stone benches and a gravel path, looking out over wooded hills under tall clouds" loading="lazy"></div>
           </div>
           <figcaption class="figcaption">
-            <span class="fignum">Figure 11 |</span> The runners-up, as promised in Issue 01: a Tübingen classic, the Hirschauer Baggersee at sunset, cows near Tübingen, pink clouds, and the benches behind the Amazon building.
+            <span class="fignum">Figure 11 |</span> The runners-up: a Tübingen classic, the Hirschauer Baggersee at sunset, cows near Tübingen, pink clouds, and the benches behind the Amazon building.
           </figcaption>
         </figure>
       </div>
 
-      <div id="photo-vote" class="cards-top-rule" data-endpoint="" data-todo="vote-endpoint-url" data-closes="2027-01-31T23:59:59+01:00">
+      <div id="photo-vote" class="cards-top-rule" data-endpoint="https://script.google.com/macros/s/AKfycbx3pOCQ8B9HKVMfZjcZ4z-p5vGL5t35z1GKLWtSndWdrIhSvMQFYUA0VmP2Bo3iNmIz/exec" data-closes="2027-01-31T23:59:59+01:00">
         <div class="kicker">Vote</div>
         <h3 class="sub-headline">Vote for the Next Photo of the Quarter</h3>
         <p class="photo-lede">Seventeen autumn photographs, sent in by readers, from Tübingen and around (and one from Stuttgart). Pick the one that should take a full page in the next issue; the runners-up go into a collage.</p>
@@ -1144,8 +1144,8 @@
              browser ID to a Google Apps Script web app, which writes them to
              the editors' spreadsheet (script: _vote/Code.gs, not published).
              Nothing reaches Google until a reader presses Vote, as the privacy
-             note promises. TODO editors: paste the web app's /exec URL into
-             data-endpoint above; data-closes must match CLOSES in the script.
+             note promises. data-endpoint is the web app's /exec URL;
+             data-closes must match CLOSES in the script.
              Each photograph keeps its own shape; the two columns are filled
              in submission order, each photo going to the shorter column, so
              the stacks end level. Numbering runs down the left column first,
