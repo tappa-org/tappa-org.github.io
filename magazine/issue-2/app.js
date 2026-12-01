@@ -69,6 +69,20 @@
   })();
 
   /* ------------------------------------------------------------------
+     Top bar height, for things that stick beneath it
+     ------------------------------------------------------------------ */
+  (function topbarHeight() {
+    // the bar grows when its brand wraps, so the CSS can't know its height
+    var bar = document.querySelector('.topbar');
+    if (!bar) return;
+    function set() {
+      document.documentElement.style.setProperty('--topbar-h', bar.offsetHeight + 'px');
+    }
+    set();
+    window.addEventListener('resize', set);
+  })();
+
+  /* ------------------------------------------------------------------
      Who answered — a pie slice and its legend line light up together
      ------------------------------------------------------------------ */
   (function pies() {
