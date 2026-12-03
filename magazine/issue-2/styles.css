@@ -1,22 +1,19 @@
 /* ==========================================================================
    TAPPA Quarterly — one continuous issue
    Palette and type from tappa-quarterly-style-reference.pdf, set as a single
-   scrolling magazine rather than a sequence of pages. Issue 02 swaps the
-   green for an autumn palette; layout and type are unchanged.
+   scrolling magazine rather than a sequence of pages. Issue 02 pairs a
+   winter burgundy with soft sage.
    ========================================================================== */
 
 :root {
-  /* Issue 02 — autumn: old gold on an autumn-leaf russet ground. White and
-     gold text on --deep is kept at >= 4.5:1. Chart ramp lv1–lv5 below runs
-     umber → bronze → gold on one hue and passes the palette validator
-     (monotone, CVD-safe). Overlays on photos stay dark umber (52, 33, 14). */
+  /* Evergreen accents on paper, soft sage on burgundy. */
   --paper:       #FFFFFF;
-  --warm:        #FAF6EE;
-  --canvas:      #EDE7DD;
-  --deep:        #7A3A18;
-  --accent:      #8B4800;
-  --accent-deep: #6B3606;
-  --mint:        #E6BE6A;   /* name kept from Issue 01: the highlight on dark grounds, now gold */
+  --warm:        #F5F7EF;
+  --canvas:      #E6ECDD;
+  --deep:        #601B2D;
+  --accent:      #274F38;
+  --accent-deep: #183D2A;
+  --mint:        #C3D4BA;
 
   --ink:         #17130F;
   --body-ink:    #1F1A16;
@@ -161,10 +158,24 @@ a { color: inherit; }
   overflow: hidden;
   background: var(--deep);
   color: #fff;
-  padding: 30px 0 54px;
+  padding: 92px 0 54px;
   min-height: 92vh;
   display: flex;
   flex-direction: column;
+}
+
+.hanging-lights {
+  display: block;
+  width: 100%;
+  height: 90px;
+  pointer-events: none;
+}
+
+.cover > .hanging-lights,
+.colophon > .hanging-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
 }
 
 .cover-art {
@@ -183,7 +194,7 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-.cover > *:not(.cover-art):not(.cover-field) { position: relative; z-index: 1; }
+.cover > :not(.cover-art, .cover-field, .hanging-lights) { position: relative; z-index: 1; }
 
 .cover-top,
 .lockup-wrap,
@@ -207,6 +218,25 @@ a { color: inherit; }
 }
 
 .lockup-wrap { margin-top: auto; padding-top: 64px; }
+
+.cover-tree {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-44%);
+  width: clamp(120px, 24%, 255px);
+  pointer-events: none;
+  overflow: visible;
+}
+#tree-ribbon { opacity: .8; }
+.tree-trail { filter: drop-shadow(0 0 2px #eaf3ff) drop-shadow(0 0 4px #d4dfff); }
+.tree-comet { filter: drop-shadow(0 0 3px white) drop-shadow(0 0 6px #cbdcff); }
+.tree-glint, .tree-shower { filter: drop-shadow(0 0 2px #dce5f7); }
+@media (max-width: 700px) {
+  .cover-tree { right: 5%; top: 44px; transform: none; width: 23%; }
+  .lockup-wrap .brand { font-size: clamp(52px, 16vw, 106px); }
+  .cover-desc { position: relative; }
+}
 
 .brand {
   display: block;
@@ -449,6 +479,21 @@ a { color: inherit; }
   margin-bottom: 34px;
 }
 
+/* A short illuminated scene beneath each chapter heading. */
+.chapter-head + .accent-rule {
+  height: auto;
+  border-top: 1px solid var(--accent);
+  background: transparent;
+  margin-bottom: 20px;
+}
+
+.chapter-scene {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 13vw, 155px);
+  background: radial-gradient(ellipse at 50% 110%, #51424a 0, #352c39 42%, #26232d 82%);
+}
+
 /* --------------------------------------------------------------------------
    Kickers and shared labels
    -------------------------------------------------------------------------- */
@@ -588,7 +633,7 @@ a { color: inherit; }
 
 .ph-badge-light {
   color: var(--deep);
-  background: rgba(230, 190, 106, 0.92);
+  background: rgba(195, 212, 186, 0.92);
 }
 
 /* a slot with no artwork at all — waiting on a real photograph */
@@ -927,7 +972,7 @@ a.card:focus-visible {
 output.flash { animation: flash .45s ease; }
 
 @keyframes flash {
-  0%   { background: rgba(139, 72, 0, 0.16); }
+  0%   { background: rgba(39, 79, 56, 0.16); }
   100% { background: transparent; }
 }
 
@@ -978,7 +1023,7 @@ output.flash { animation: flash .45s ease; }
 
 .tile.is-selected {
   border-color: var(--accent);
-  background: rgba(139, 72, 0, 0.09);
+  background: rgba(39, 79, 56, 0.09);
 }
 
 .tile.is-solved {
@@ -1160,7 +1205,7 @@ output.flash { animation: flash .45s ease; }
    faint ruled lines and a shadow that lifts it off the page */
 .flash-front,
 .chapter-warm .flash-front {
-  background-color: #FBF3E2;
+  background-color: #EAF5F0;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0 0.1  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     repeating-linear-gradient(to bottom, transparent 0 25px, rgba(96, 128, 170, 0.20) 25px 26px);
@@ -2025,9 +2070,10 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
    Colophon
    -------------------------------------------------------------------------- */
 .colophon {
+  position: relative;
   background: var(--deep);
   color: rgba(255, 255, 255, 0.76);
-  padding: 0 0 44px;
+  padding: 92px 0 44px;
 }
 
 .colophon-inner {
@@ -2508,7 +2554,7 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
   font-weight: 600;
   font-style: normal;
   color: var(--ink);
-  box-shadow: inset 0 -0.42em 0 rgba(223, 172, 79, 0.34);
+  box-shadow: inset 0 -0.42em 0 rgba(163, 186, 157, 0.34);
 }
 
 .survey-quotes-single { grid-template-columns: minmax(0, 1fr); }
@@ -2539,14 +2585,14 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
 /* ==========================================================================
    Survey charts drawn in the page — the numbers read off the original
    ggplot figures, redrawn as bars so the chapter is not a wall of prose.
-   Issue 02: five steps on one amber hue, umber to gold.
+   Issue 02: five steps from deep evergreen to soft sage.
    ========================================================================== */
 .chart {
-  --lv1: #5D2D03;
-  --lv2: #8B4800;
-  --lv3: #B06808;
-  --lv4: #CC8A25;
-  --lv5: #DFAC4F;
+  --lv1: #1B4028;
+  --lv2: #274F38;
+  --lv3: #4A7455;
+  --lv4: #77977A;
+  --lv5: #A3BA9D;
   margin: 40px 0;
   padding-top: 26px;
   border-top: 2px solid var(--ink);
@@ -2721,11 +2767,11 @@ a.cal-title:focus-visible { color: var(--accent); text-decoration: underline; }
 
 .chart-ramp { display: inline-flex; flex: 0 0 auto; }
 .chart-ramp i { width: 20px; height: 10px; }
-.chart-ramp .lv1 { background: #5D2D03; }
-.chart-ramp .lv2 { background: #8B4800; }
-.chart-ramp .lv3 { background: #B06808; }
-.chart-ramp .lv4 { background: #CC8A25; }
-.chart-ramp .lv5 { background: #DFAC4F; }
+.chart-ramp .lv1 { background: #1B4028; }
+.chart-ramp .lv2 { background: #274F38; }
+.chart-ramp .lv3 { background: #4A7455; }
+.chart-ramp .lv4 { background: #77977A; }
+.chart-ramp .lv5 { background: #A3BA9D; }
 
 /* the original figure keeps its place, one step quieter */
 .fig-toggle-plain {
@@ -3237,11 +3283,11 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 }
 .chart-key > span { display: inline-flex; align-items: center; gap: 6px; }
 .chart-key i { display: inline-block; width: 12px; height: 12px; flex: 0 0 auto; }
-.chart-key .lv1 { background: #5D2D03; }
-.chart-key .lv2 { background: #8B4800; }
-.chart-key .lv3 { background: #B06808; }
-.chart-key .lv4 { background: #CC8A25; }
-.chart-key .lv5 { background: #DFAC4F; }
+.chart-key .lv1 { background: #1B4028; }
+.chart-key .lv2 { background: #274F38; }
+.chart-key .lv3 { background: #4A7455; }
+.chart-key .lv4 { background: #77977A; }
+.chart-key .lv5 { background: #A3BA9D; }
 .chart-key-note { color: var(--muted); font-style: italic; }
 
 /* "Don't know" / "Prefer not to say": grey and hatched, so it never reads as a step on a scale */
@@ -3287,7 +3333,7 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .feature-body strong.key {
   font-weight: 700;
   color: var(--accent-deep);
-  box-shadow: inset 0 -0.36em 0 rgba(223, 172, 79, 0.32);
+  box-shadow: inset 0 -0.36em 0 rgba(163, 186, 157, 0.32);
 }
 .stat-bar {
   display: block;
@@ -3340,11 +3386,11 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 
 /* who answered: a band of three small pies beside the answer count */
 .brief-band {
-  --lv1: #5D2D03;
-  --lv2: #8B4800;
-  --lv3: #B06808;
-  --lv4: #CC8A25;
-  --lv5: #DFAC4F;
+  --lv1: #1B4028;
+  --lv2: #274F38;
+  --lv3: #4A7455;
+  --lv4: #77977A;
+  --lv5: #A3BA9D;
   display: grid;
   grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
   gap: 14px 36px;
@@ -3425,7 +3471,7 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   margin-left: -6px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.pie-legend li.is-hot { background: rgba(223, 172, 79, 0.26); color: var(--ink); }
+.pie-legend li.is-hot { background: rgba(163, 186, 157, 0.26); color: var(--ink); }
 .pie-legend li:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .pie-legend i { width: 11px; height: 11px; flex: 0 0 auto; transition: transform 0.2s ease; }
 .pie-legend li.is-hot i { transform: scale(1.3); }
@@ -3458,8 +3504,8 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 
 /* figure 3: postponing, women beside men, as shares of each group */
 .chart-labelled .chart-key.chart-key-keep { display: flex; }
-.chart-key .col-w-key { background: #8B4800; }
-.chart-key .col-m-key { background: #DFAC4F; }
+.chart-key .col-w-key { background: #274F38; }
+.chart-key .col-m-key { background: #A3BA9D; }
 .colchart { margin-top: 10px; }
 .colplot,
 .colaxis {
@@ -3486,8 +3532,8 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   height: var(--h);
   transition: height 0.85s cubic-bezier(.2,.7,.3,1);
 }
-.col-bar.col-w { background: #8B4800; }
-.col-bar.col-m { background: #DFAC4F; }
+.col-bar.col-w { background: #274F38; }
+.col-bar.col-m { background: #A3BA9D; }
 .js .chart:not(.is-in) .col-bar { height: 0; }
 .col-v {
   position: absolute;
@@ -3924,5 +3970,5 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   font-weight: 600;
   font-style: normal;
   color: var(--ink);
-  box-shadow: inset 0 -0.42em 0 rgba(223, 172, 79, 0.34);
+  box-shadow: inset 0 -0.42em 0 rgba(163, 186, 157, 0.34);
 }

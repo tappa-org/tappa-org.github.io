@@ -151,7 +151,7 @@
           }
           s === 0 ? ctx.moveTo(x * w, y) : ctx.lineTo(x * w, y);
         }
-        ctx.strokeStyle = 'rgba(230, 190, 106, ' + c.alpha + ')';
+        ctx.strokeStyle = 'rgba(195, 212, 186, ' + c.alpha + ')';
         ctx.lineWidth = 1.1;
         ctx.stroke();
       });
@@ -181,6 +181,103 @@
     } else {
       raf = window.requestAnimationFrame(loop);
     }
+  })();
+
+  // Scroll carries glints along the silver ribbon and loose stars down
+  // through its folds. Positions follow the same path that draws the tree.
+  (function silverTree() {
+    const ribbon = document.getElementById('tree-ribbon');
+    if (!ribbon) return;
+    const shower = ribbon.parentNode.querySelector('.tree-shower');
+    const length = ribbon.getTotalLength();
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const stars = Array.from({ length: 28 }, (_, i) => {
+      const star = document.createElementNS(ribbon.namespaceURI, 'use');
+      star.setAttribute('href', '#tree-star');
+      shower.appendChild(star);
+      return star;
+    });
+    const comet = ribbon.parentNode.querySelector('.tree-comet');
+    const trail = ribbon.parentNode.querySelector('.tree-trail');
+    const topper = ribbon.parentNode.querySelector('.tree-glint');
+    let introFrame;
+    function finishIntro() {
+      cancelAnimationFrame(introFrame);
+      trail.removeAttribute('d');
+      ribbon.style.strokeDasharray = '';
+      ribbon.style.strokeDashoffset = '';
+      comet.setAttribute('opacity', '0');
+      topper.style.opacity = '';
+      shower.style.opacity = '';
+    }
+    if (!motion.matches) {
+      // Trace from the foot to the crown, where the comet becomes the topper.
+      const duration = 3400;
+      let start;
+      ribbon.style.strokeDasharray = length + ' ' + length;
+      ribbon.style.strokeDashoffset = -length;
+      topper.style.opacity = '0';
+      shower.style.opacity = '0';
+      function trace(now) {
+        if (start === undefined) start = now;
+        const t = Math.min(1, (now - start) / duration);
+        const remaining = length * Math.pow(1 - t, 1.3);
+        const tip = ribbon.getPointAtLength(remaining);
+        // A tapered wake hugs the last stretch of ribbon, including tight turns.
+        const tailLength = Math.min(58, length - remaining);
+        const left = [], right = [];
+        let point = tip;
+        for (let i = 0; i < 20 && tailLength > 0; i++) {
+          const next = ribbon.getPointAtLength(remaining + tailLength * (i + 1) / 20);
+          const dx = next.x - point.x, dy = next.y - point.y;
+          const radius = 2.4 * Math.pow(1 - i / 20, 1.5);
+          const scale = radius / (Math.hypot(dx, dy) || 1);
+          left.push([point.x - dy * scale, point.y + dx * scale]);
+          right.push([point.x + dy * scale, point.y - dx * scale]);
+          point = next;
+        }
+        trail.setAttribute('d', left.length ? 'M' + left.concat([ [point.x, point.y] ], right.reverse()).join(' L') + 'Z' : '');
+        trail.setAttribute('opacity', Math.min(1, (1 - t) * 20));
+        ribbon.style.strokeDashoffset = -remaining;
+        comet.setAttribute('transform', 'translate(' + tip.x + ' ' + tip.y + ')');
+        comet.setAttribute('opacity', Math.min(1, t * 30, (1 - t) * 20));
+        topper.style.opacity = Math.max(0, (t - 0.9) * 10);
+        shower.style.opacity = Math.max(0, (t - 0.8) * 5);
+        if (t < 1) introFrame = requestAnimationFrame(trace);
+        else finishIntro();
+      }
+      introFrame = requestAnimationFrame(trace);
+    }
+    let pending = false;
+    function draw() {
+      pending = false;
+      const progress = motion.matches ? 0 : window.scrollY / Math.max(400, window.innerHeight);
+      stars.forEach((star, i) => {
+        const falling = i >= 8;
+        const phase = (i * 0.618034 + progress * (falling ? 1.4 : 0.65)) % 1;
+        const point = ribbon.getPointAtLength(length * (falling ? (i * 0.414214) % 1 : phase));
+        const y = point.y + (falling ? 24 * phase : 0);
+        const x = point.x + (falling ? 7 * phase : 0);
+        const gleam = Math.sin(Math.PI * phase);
+        const size = falling ? 0.14 + 0.18 * gleam : 0.33 + 0.25 * gleam;
+        star.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + size + ')');
+        star.setAttribute('opacity', (falling ? 0.78 : 1) * gleam);
+      });
+    }
+    function schedule() {
+      if (!pending) { pending = true; requestAnimationFrame(draw); }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', schedule, { passive: true });
+        schedule();
+      } else {
+        window.removeEventListener('scroll', schedule);
+      }
+    });
+    observer.observe(ribbon.parentNode);
+    motion.addEventListener('change', () => { if (motion.matches) finishIntro(); schedule(); });
+    draw();
   })();
 
   /* ------------------------------------------------------------------
@@ -297,7 +394,7 @@
         ctx.lineTo(pt[0], pt[1]);
       }
       ctx.closePath();
-      ctx.fillStyle = 'rgba(139, 72, 0, ' + alpha + ')';
+      ctx.fillStyle = 'rgba(39, 79, 56, ' + alpha + ')';
       ctx.fill();
     }
 
@@ -319,14 +416,14 @@
         var pt = toPx(p.xs[i], p.mean[i]);
         i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1]);
       }
-      ctx.strokeStyle = '#8B4800'; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.strokeStyle = '#274F38'; ctx.lineWidth = 2.4; ctx.stroke();
 
       // observations
       points.forEach(function (pt) {
         var c = toPx(pt[0], pt[1]);
         ctx.beginPath(); ctx.arc(c[0], c[1], 5, 0, Math.PI * 2);
         ctx.fillStyle = '#17130F'; ctx.fill();
-        ctx.strokeStyle = '#FAF6EE'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = '#F5F7EF'; ctx.lineWidth = 1.5; ctx.stroke();
       });
 
       if (countEl) {
