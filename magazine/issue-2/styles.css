@@ -3266,6 +3266,8 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 /* two boxes in one rail cannot both be sticky without overlapping */
 .article-rail .aside-box + .aside-box,
 .article-rail .aside-box:has(+ .aside-box) { position: static; }
+/* nor can a box above a quote, or it slides down over the quote */
+.article-rail .aside-box:has(+ .rail-quote) { position: static; }
 
 .aside-credit { color: var(--muted) !important; font-family: var(--sans); font-size: 12px !important; }
 
@@ -3966,6 +3968,14 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .aside-links a { color: var(--accent); text-decoration: none; }
 .aside-links a:hover,
 .aside-links a:focus-visible { text-decoration: underline; }
+.aside-links .lang {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  vertical-align: super;
+  line-height: 1;
+  color: var(--muted);
+}
 #parents .feature-body blockquote strong {
   font-weight: 600;
   font-style: normal;
