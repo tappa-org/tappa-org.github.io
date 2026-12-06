@@ -21,7 +21,7 @@
 .page-image {
   position: relative;
   text-align: center;
-  margin-top: (-1 * $site-logo-height) / 2;
+  margin-top: 0;
   margin-bottom: 2em;
   z-index: 1;
   max-width: 100%;
@@ -29,14 +29,6 @@
   object-fit: contain;
   object-position: center;
   object-fit: fill;
-
-  @include breakpoint($medium) {
-    margin-top: (-1.5 * $site-logo-height) / 2;
-  }
-
-  @include breakpoint($large) {
-    margin-top: (-2 * $site-logo-height) / 2;
-  }
 
   img {
     width: 100%;

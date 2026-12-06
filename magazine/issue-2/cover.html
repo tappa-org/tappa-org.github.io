@@ -5,17 +5,16 @@
 <title>TAPPA Quarterly — Issue 02 cover</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
-/* Source for cover.jpg — a placeholder until the designed winter cover
-   arrives. Renders at exactly 1652x2338; re-export with:
+/* Source for cover.jpg, in the winter palette of the web cover. Renders at exactly 1652x2338; re-export with:
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
      --headless --screenshot=cover.png --window-size=1652,2338 \
      --hide-scrollbars --default-background-color=0 cover.html
    then: sips -s format jpeg -s formatOptions 92 cover.png --out cover.jpg */
 
 :root {
-  --deep:  #7A3A18;
-  --warm:  #FAF6EE;
-  --mint:  #E6BE6A;
+  --deep:  #601B2D;
+  --warm:  #FFFFFF;
+  --mint:  #C3D4BA;
   --serif: "Spectral", Georgia, serif;
   --sans:  "Inter", -apple-system, Arial, sans-serif;
 }
@@ -40,6 +39,15 @@ html, body {
 }
 
 .rings { position: absolute; top: 300px; right: -260px; width: 1500px; height: 1500px; }
+.cover-tree {
+  position: absolute;
+  right: 126px;
+  top: 210px;
+  width: 400px;
+  overflow: visible;
+}
+#tree-ribbon { opacity: .8; }
+.tree-glint { filter: drop-shadow(0 0 2px #dce5f7); }
 .rings circle { fill: none; stroke: var(--warm); stroke-width: 2; opacity: 0.07; }
 .rings .dot { fill: var(--mint); stroke: none; opacity: 0.55; }
 
@@ -51,7 +59,7 @@ html, body {
   font: 600 25px/1 var(--sans);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(250, 246, 238, 0.74);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .wordmark {
@@ -72,7 +80,7 @@ html, body {
   margin-top: 54px;
   max-width: 1010px;
   font: 400 33px/1.62 var(--sans);
-  color: rgba(250, 246, 238, 0.7);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .lead { margin-top: auto; }
@@ -103,7 +111,7 @@ html, body {
   margin-top: 28px;
   max-width: 1240px;
   font: 400 34px/1.5 var(--sans);
-  color: rgba(250, 246, 238, 0.74);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 .teasers { margin-top: 74px; }
@@ -114,9 +122,9 @@ html, body {
   gap: 40px;
   align-items: baseline;
   padding: 36px 0;
-  border-top: 2px solid rgba(250, 246, 238, 0.16);
+  border-top: 2px solid rgba(255, 255, 255, 0.16);
 }
-.teaser:last-child { border-bottom: 2px solid rgba(250, 246, 238, 0.16); }
+.teaser:last-child { border-bottom: 2px solid rgba(255, 255, 255, 0.16); }
 
 .teaser .dept {
   font: 600 23px/1.45 var(--sans);
@@ -132,7 +140,7 @@ html, body {
 .teaser p {
   margin-top: 12px;
   font: 400 29px/1.45 var(--sans);
-  color: rgba(250, 246, 238, 0.74);
+  color: rgba(255, 255, 255, 0.74);
 }
 .teaser-major h2 { font-size: 60px; }
 .teaser .dept-kind { display: block; opacity: 0.72; }
@@ -153,9 +161,28 @@ html, body {
     <circle class="dot" cx="492" cy="1027" r="6"/>
   </svg>
 
+  <svg class="cover-tree" viewBox="0 0 220 230" aria-hidden="true">
+    <defs>
+      <linearGradient id="silver-ribbon" x2="1" y2=".3" gradientUnits="objectBoundingBox">
+        <stop stop-color="#b5bdcc"/><stop offset=".42" stop-color="#fffaf4"/>
+        <stop offset=".74" stop-color="#c1cbd9"/><stop offset="1" stop-color="#f8f6fa"/>
+      </linearGradient>
+      <path id="tree-star" d="M0 -7 Q.8 -1 5 0 Q1 1 0 7 Q-.8 1 -5 0 Q-1 -1 0 -7Z"/>
+    </defs>
+    <path id="tree-ribbon" fill="none" stroke="url(#silver-ribbon)" stroke-width="1.7" stroke-linecap="round"
+      d="M110 19 C113 27 96 37 98 40 S129 28 126 36
+         S79 62 84 66 S144 45 140 54
+         S66 88 71 94 S160 65 155 77
+         S48 117 54 125 S180 87 172 101
+         S28 152 36 161 S200 114 190 130
+         S8 188 18 198 S211 148 204 164
+         C200 176 129 195 113 207 Q105 213 114 218"/>
+    <use href="#tree-star" x="110" y="15" fill="#fffdf8" class="tree-glint"/>
+  </svg>
+
   <div class="masthead">
     <div class="rule-top">
-      <span>Issue 02 — Winter 2026</span>
+      <span>Issue 02 — December 2026</span>
       <span>tappa-org.github.io</span>
     </div>
     <div class="wordmark">TAPPA</div>
