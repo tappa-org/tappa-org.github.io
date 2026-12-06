@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPPA Quarterly — Issue 02</title>
+<!-- Fonts are served from this origin, not a third-party CDN, so no visitor IP
+     is disclosed to Google. See fonts/OFL-*.txt for the licences. -->
+<link rel="preload" href="fonts/spectral-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spectral-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Visitor counting — GoatCounter. Sets no cookies and writes nothing to
+     the reader's device, so no § 25 TDDDG consent banner is required; it
+     stores no raw IP address, only a daily-salted hash. Legal basis
+     Art. 6(1)(f) GDPR. Described in the privacy column at the foot of this
+     page — the two must stay in step. -->
+<script src="../../assets/js/goatcounter.js"></script>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="mark" href="#top">TAPPA <span>Quarterly</span></a>
+    <nav id="nav">
+      <a href="#editorial">Editorial</a>
+      <a href="#people">People</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#startups">Startups</a>
+      <a href="#research">Research</a>
+      <a href="#photo">Photo</a>
+      <a href="#fun">Fun</a>
+      <a href="#life">Life</a>
+      <a href="#culture">Culture</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================ COVER ============================ -->
+  <section class="cover">
+    <svg class="cover-art" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="#C3D4BA" stroke-width="0.7" opacity="0.22">
+        <circle cx="330" cy="150" r="40"/><circle cx="330" cy="150" r="76"/>
+        <circle cx="330" cy="150" r="112"/><circle cx="330" cy="150" r="148"/>
+        <circle cx="330" cy="150" r="184"/><circle cx="330" cy="150" r="220"/>
+        <circle cx="330" cy="150" r="256"/>
+      </g>
+    </svg>
+    <canvas class="cover-field" id="cover-field" aria-hidden="true"></canvas>
+
+    <div class="cover-top">
+      <span>Issue 02 — December 2026</span>
+      <span>tappa-org.github.io</span>
+    </div>
+
+    <div class="lockup-wrap">
+      <svg class="cover-tree" viewBox="0 0 220 230" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="silver-ribbon" x2="1" y2=".3" gradientUnits="objectBoundingBox">
+            <stop stop-color="#b5bdcc"/><stop offset=".42" stop-color="#fffaf4"/>
+            <stop offset=".74" stop-color="#c1cbd9"/><stop offset="1" stop-color="#f8f6fa"/>
+          </linearGradient>
+          <radialGradient id="comet-bloom">
+            <stop stop-color="#fff"/><stop offset=".14" stop-color="#fffdf3"/>
+            <stop offset=".29" stop-color="#fff5df" stop-opacity=".85"/>
+            <stop offset=".5" stop-color="#e1e9ff" stop-opacity=".39"/>
+            <stop offset="1" stop-color="#c1d4ff" stop-opacity="0"/>
+          </radialGradient>
+          <path id="tree-star" d="M0 -7 Q.8 -1 5 0 Q1 1 0 7 Q-.8 1 -5 0 Q-1 -1 0 -7Z"/>
+        </defs>
+        <path id="tree-ribbon" fill="none" stroke="url(#silver-ribbon)" stroke-width="1.7" stroke-linecap="round"
+          d="M110 19 C113 27 96 37 98 40 S129 28 126 36
+             S79 62 84 66 S144 45 140 54
+             S66 88 71 94 S160 65 155 77
+             S48 117 54 125 S180 87 172 101
+             S28 152 36 161 S200 114 190 130
+             S8 188 18 198 S211 148 204 164
+             C200 176 129 195 113 207 Q105 213 114 218"/>
+        <use href="#tree-star" x="110" y="15" fill="#fffdf8" class="tree-glint"/>
+        <path class="tree-trail" fill="#fff5de"/>
+        <g class="tree-comet" opacity="0" fill="#fff">
+          <circle r="28" fill="url(#comet-bloom)"/>
+          <ellipse rx="36" ry="2" fill="url(#comet-bloom)"/>
+          <circle r="4.3"/><use href="#tree-star" transform="scale(1.65)"/>
+        </g>
+        <g class="tree-shower" fill="#f3f6ff"></g>
+      </svg>
+      <span class="brand">TAPPA</span>
+      <span class="quarterly">Quarterly</span>
+      <p class="cover-desc">The magazine of the Tübingen AI PhD &amp; postdoc community — interviews, research, community life and the occasional survey.</p>
+    </div>
+
+    <div class="cover-lead">
+      <div class="cover-lead-inner">
+        <div>
+          <div class="kicker kicker-mint">Startups · Inside KE:SAI</div>
+          <h1 class="cover-headline">The Linux of Self-Driving</h1>
+          <p class="cover-standfirst">Inside the Tübingen non-profit startup trying to reach the frontier of self-driving, and to open source everything it builds.</p>
+          <a class="cover-cta" href="#startups">Read the story</a>
+        </div>
+        <div class="teasers">
+          <a class="teaser teaser-feature" href="#numbers">
+            <span>
+              <span class="teaser-label">By the Numbers · Survey</span>
+              <span class="teaser-title">Parenthood and AI Careers</span>
+              <span class="teaser-blurb">Of the 32 of us who want children, 28 say their career has made them wait.</span>
+              <span class="teaser-more">Read the survey →</span>
+            </span>
+          </a>
+          <a class="teaser teaser-feature" href="#people">
+            <span>
+              <span class="teaser-label">People · Interviews</span>
+              <span class="teaser-title">Talking to Parents in AI</span>
+              <span class="teaser-blurb">Frederik and Solveig on leave, Kitas, and what changed when the first child came mid-PhD</span>
+              <span class="teaser-more">Read the interviews →</span>
+            </span>
+          </a>
+          <div class="teaser-pair">
+            <a class="teaser" href="#life">
+              <span>
+                <span class="teaser-label">Life · Fun</span>
+                <span class="teaser-title">Christmas Markets, Sorted</span>
+              </span>
+            </a>
+            <a class="teaser" href="#culture">
+              <span>
+                <span class="teaser-label">Culture · Vereinsleben</span>
+                <span class="teaser-title">Club Culture in Germany</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CONTENTS ============================ -->
+  <section class="contents">
+    <div class="col">
+      <div class="contents-head">In this issue</div>
+      <ul class="contents-list">
+        <li><a href="#editorial"><span class="n">01</span><span class="t">Editorial</span></a></li>
+        <li><a href="#people"><span class="n">02</span><span class="t">People</span></a></li>
+        <li><a href="#numbers"><span class="n">03</span><span class="t">By the Numbers</span></a></li>
+        <li><a href="#startups"><span class="n">04</span><span class="t">Startups</span></a></li>
+        <li><a href="#research"><span class="n">05</span><span class="t">Research</span></a></li>
+        <li><a href="#photo"><span class="n">06</span><span class="t">Photo of the Quarter</span></a></li>
+        <li><a href="#fun"><span class="n">07</span><span class="t">Fun</span></a></li>
+        <li><a href="#life"><span class="n">08</span><span class="t">Life</span></a></li>
+        <li><a href="#culture"><span class="n">09</span><span class="t">Culture</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ EDITORIAL ============================ -->
+  <section class="chapter" id="editorial">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">01</span>
+        <h2>Editorial</h2>
+        <span class="sub">From the editors</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div>
+          <h3 class="sub-headline">Open Questions</h3>
+          <p>Welcome back to TAPPAS.</p>
+          <p>This issue has two headline stories. The first is an in-depth interview with the founders of KE:SAI, the Tübingen non-profit startup that wants to build the Linux of self-driving. They talk about their ambition, their vision of open physical AI, and what such a lab could make possible.</p>
+          <p>The second is about a question many of us think about and rarely talk about at work: whether, and when, to have children. This autumn we asked, and 49 of you answered. The results are in <a href="#numbers">By the Numbers</a>. Most of us who don't have children would like to. Yet most of those are waiting. And almost nobody knows what our workplaces actually offer. Alongside the survey numbers, <a href="#people">People</a> talks to parents in Tübingen's AI labs about what really changes.</p>
+          <p>Since it is winter, Fynn has sorted the region's <a href="#markets-article">Christmas markets</a> so you can pick the right one, and the right night. In a new <a href="#culture">Culture</a> section, Rabanus makes the case for joining a Verein. And if you are a postdoc in Germany, the German Postdoc Network would like your input for its <a href="#postdoc-survey">first German-wide postdoc survey</a>, open until 18 December.</p>
+          <p>Like the last one, this issue was made by people from our community. For Issue 03 we would love more hands: write a piece, interview someone, send a photo, or help edit and design. No experience needed. Find us in <strong data-todo="slack-channel-url">#tappas</strong> on Slack, or through the <a href="#feedback">feedback form</a> at the back.</p>
+          <p><em>— Haiwen &amp; Mina, for the editorial team</em></p>
+          <a class="arrow-link" href="#credits">→ Masthead &amp; credits</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PEOPLE ============================ -->
+  <section class="chapter chapter-warm" id="people">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">02</span>
+        <h2>People</h2>
+        <span class="sub">The interviews</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <article id="parents">
+      <div class="split split-wide">
+        <div>
+          <div class="kicker">The Interviews</div>
+          <h3 class="feature-headline">Talking to Parents in AI</h3>
+          <div class="byline">Interviews by <a href="https://scholar.google.com/citations?user=0AUIC-8AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Mina Remeli</a> · <span class="read-time" data-for="parents"></span></div>
+          <div class="feature-body parents-intro">
+            <p>Frederik and Solveig were both PhD students in Tübingen when they became first-time parents. In these interviews, they reflect on what that experience was like: the flexibility academia offered, the institutional hurdles they faced, and the unexpected ways parenthood changed how they work and see themselves. Frederik has since moved to industry, while Solveig now works as a specialist at a consulting company. Both are parents of two.</p>
+          </div>
+        </div>
+        <aside class="aside-box aside-box-static">
+          <div class="aside-heading">Who we talked to</div>
+          <dl class="brief">
+            <dt>Frederik</dt>
+            <dd>PhD at the Max Planck Institute in Tübingen, now at SAP in Walldorf. Father of two.</dd>
+            <dt>Solveig</dt>
+            <dd>PhD at the University of Tübingen, now at a consulting company. Mother of two.</dd>
+            <dt>In common</dt>
+            <dd>Both did their PhDs in Tübingen while becoming first-time parents.</dd>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- ---------------- Frederik ---------------- -->
+      <section class="profile" id="frederik">
+      <div class="profile-head"><span class="profile-name">Frederik</span><a class="profile-jump" href="#solveig">Solveig ↓</a></div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">01</span> Background</h4>
+        <p>Frederik is from Germany and studied in Amsterdam for his Masters before coming to Tübingen for an internship and then a PhD at the Max Planck Institute. He finished his PhD in 2024 and now works at SAP in Walldorf, where he works on tabular foundation models with a focus on privacy.</p>
+        <p>Frederik and his wife—also an academic—decided in 2020 to have children. He liked having young parents himself, and his mother-in-law lived close by. They also received advice that during a PhD was the best time to have children.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“SAP provides good support for parents. On my first meeting with my manager I told him that I would soon be going on parental leave for 6 months and he took it well.”</blockquote>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">02</span> His experience</h4>
+        <p class="qa-q">The reality of becoming a parent</p>
+        <blockquote><p>“When we planned our parental leave, we split it 50/50... the first three months we sort of took off together, and that was a bit longer than you might need, but it was actually quite good because my wife had health complications after the birth, and it was very good to not leave her at home alone at that point. So, it turned out quite lucky that we were both home for the whole time. In Germany you have a right to childcare after the child turns one year old... <strong>Basically, the first year somebody has to be home.</strong> You can't just work part-time.”</p></blockquote>
+        <p>They had grand plans for staying productive during their leave—plans that quickly evaporated.</p>
+        <blockquote><p>“We both thought, ‘Oh yeah, we don't have to completely stop working, right? We can still read a paper in the evening... a paper a day won't hurt. I'd stay a bit up to keep with the field. It's gonna be chill.’ <strong>And I didn't read a single paper during my parental leave.</strong>”</p></blockquote>
+        <p>Frederik had to rethink his work schedule.</p>
+        <blockquote><p>“I used to be a very unstructured worker. Like, I sometimes went to work late, right? Sometimes right before lunch. And then some days you sort of don't feel inspired and you leave early, and some days you feel really good and then you work a lot. And you have these weeks where you work 20 hours and you have these weeks where you work 60 hours, and it kind of evens out. And that doesn't work anymore. You have this time where your child is in daycare, and that's when you get to work, and then you have to go home and make dinner. <strong>Everything is on a schedule.</strong> You kind of have to learn to work with that, and that certainly took me some time.”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <!-- TODO editors: have the Family Office or HR check the Did you know? boxes in this chapter before release. -->
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>Three words to know.</strong> <em>Mutterschutz</em> protects the mother: no work from six weeks before the birth until eight weeks after, on full pay, and no dismissal.</p>
+          <p><em>Elternzeit</em> is the leave: up to three years per parent, unpaid, with the job held open. You may still work up to 32 hours a week. Time you spend on parental leave can be added to the end of your contract.</p>
+          <p><em>Elterngeld</em> is the money: about two thirds of your net pay, more if you earn little, at least 300 euros a month, tax-free. The basic form pays for 14 months in total, split between the parents as you like, except that each parent takes at least two and the two of you can overlap for only one. In Baden-Württemberg you apply at the L-Bank.</p>
+          <p class="aside-links">More: <a href="https://familienportal.de/familienportal/meta/languages/family-benefits" target="_blank" rel="noopener noreferrer">Familienportal in English</a> · <a href="https://familienportal.de/familienportal/meta/egr" target="_blank" rel="noopener noreferrer">Calculator <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <p class="qa-q">The daycare situation</p>
+        <blockquote><p>“The daycare situation in Tübingen wasn't great. <strong>A lot of the daycares were understaffed and they would close just spontaneously.</strong> Somebody gets sick and then they say, ‘Okay, we don't have enough people anymore, we need to close.’ Or your child gets sick and needs to stay home... it just becomes so unreliable.”</p></blockquote>
+        <p>He felt that having flexible hours helped in these situations.</p>
+        <blockquote><p>“It's very useful to have these flexible hours... In a PhD at least, it still sucks, but <strong>if your supervisor is understanding, it doesn't ruin your job</strong>... Whereas in later academic career positions, where you hold more responsibilities, where you have classes to teach... that becomes like a whole different level of difficulty.”</p></blockquote>
+        <p>Looking around the university daycare, Frederik noticed a pattern...</p>
+        <blockquote><p>“At this daycare for the university of Tübingen, we were like one of the few couples who are still in their PhDs... most of them were people in their first permanent position. <strong>Because in academia,</strong> the way this usually goes, <strong>the next best time to have a kid is when you know you're going to stay in one place for a while.</strong>”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>A right to a place.</strong> From its first birthday every child in Germany has a legal right to daycare. The city has to find you a place, but not at the Kita you would choose and not necessarily for the whole day. Register early.</p>
+          <p><strong>Sick days.</strong> When a child under twelve is ill, each parent with public health insurance can stay home on most of their pay: 15 working days per child in 2026, ten from 2027. You need a note from the doctor.</p>
+          <p class="aside-links">More: <a href="https://uni-tuebingen.de/en/university/equity/service/child-care/" target="_blank" rel="noopener noreferrer">Kita places at the university</a> · <a href="https://www.bundesgesundheitsministerium.de/themen/praevention/kindergesundheit/faq-kinderkrankengeld.html" target="_blank" rel="noopener noreferrer">Sick days <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <p class="qa-q">Navigating his supervisor moving countries</p>
+        <blockquote><p>“I mean looking back, I didn't actually take that much longer to finish my PhD. I think I got one extension. But then I had the problem that my supervisor had moved to Canada, had left the department, and she had funding, right? <strong>But she could only fund me if I had actually also moved to Canada,</strong> which of course was not going to happen.”</p></blockquote>
+        <p>Parenthood had fundamentally changed what was possible in terms of travel or relocation.</p>
+        <blockquote><p>“Travel is an interesting thing because <strong>a lot of movement flexibility just falls out of the window.</strong> You can't just go to an internship at Google for two months in the States... That's something that I certainly think people should be prepared for, especially in a field where it's so common to do international internships.”</p></blockquote>
+        <p>So going to Canada was out of the question. He looked for ways to get an extension from the department, but unfortunately...</p>
+        <blockquote><p>“I didn't get an extension in the end. So basically I finished my PhD on unemployment benefits... <strong>I didn't feel particularly valued by that.</strong> On the department side, that could have gone better, certainly. But it is what it is.”</p></blockquote>
+        <p>Despite the difficulties, he's very happy with how everything turned out.</p>
+        <blockquote><p>“With a kid, you're not willing to take as many risks, right? I mean, after the PhD, I would have also liked to just join a couple of startups, and see what happens. Right now I'm very happy with my permanent position. <strong>It's very good to have a permanent position right now.</strong>”</p></blockquote>
+
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>When the contract ends.</strong> If your fixed-term contract runs out without a new one, you can claim unemployment benefit, provided you paid into the insurance for at least twelve of the last thirty months. It pays 60 per cent of your net pay, 67 per cent if you have a child, for up to twelve months. Register as looking for work with the Agentur für Arbeit no later than three months before the contract ends, or the benefit is cut by a week.</p>
+          <p class="aside-links">More: <a href="https://www.arbeitsagentur.de/en/node/6070" target="_blank" rel="noopener noreferrer">Arbeitslosengeld</a> · <a href="https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/arbeitslosengeld/ihre-schritte-wenn-sie-arbeitslos-werden/wie-sie-sich-arbeitsuchend-melden" target="_blank" rel="noopener noreferrer">How to register <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">03</span> His advice</h4>
+        <blockquote><p>“I don't regret having children relatively early in my career. But I had one year of PhD before we became parents, and my wife was a parent throughout all of hers. Having that time to devote yourself fully to research, to pursue some kind of excellence—that's something very appealing. But it's also risky, because you risk identifying yourself too much with your success as a researcher, and a lot of that is up to chance. Having a kid really means that stops being your most important thing. <strong>You should be ready to have something else in your life that's more important than your research.</strong> Your research becomes a day job at that point—still rewarding, still interesting, but you cannot devote yourself so single-mindedly to it.”</p></blockquote>
+        <p>He also emphasizes the importance of checking in with your partner about expectations.</p>
+        <blockquote><p>“If you have a partner who says, ‘I'm actually quite happy with my job right now, I don't want to pursue a very demanding career, and I'm happy to take on more of the care work,’ then you may have more freedom to still do that. <strong>But it's something you should probably check in with your partner about before making a decision.</strong>”</p></blockquote>
+        <p>And he's honest about the impact on career paths.</p>
+        <blockquote><p>“I've left academia. Not having a child, I don't know if I would have stayed. And I don't think my wife is going to stay either, even though she might have liked to. It certainly had an impact, but we don't regret making that decision. <strong>At that point, having a family was just more important, and that's fine.</strong>”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>Kindergeld.</strong> 259 euros a month per child, regardless of what you earn, until the child turns 18. The only conditions: you live in Germany and the child lives with you. Non-EU citizens also need a residence permit that lets them work.</p>
+          <p>Apply at the Familienkasse. It is paid back for up to six months if you apply late.</p>
+          <p class="aside-links">More: <a href="https://familienportal.de/familienportal/familienleistungen/kindergeld" target="_blank" rel="noopener noreferrer">Kindergeld <span class="lang" title="In German">DE</span></a> · <a href="https://familienportal.de/familienportal/familienleistungen/kindergeld/familiensituation/koennen-auch-auslaendische-eltern-kindergeld-bekommen--124928" target="_blank" rel="noopener noreferrer">For non-German parents <span class="lang" title="In German">DE</span></a> · <a href="https://web.arbeitsagentur.de/opal/kgo-antraggeburt-ui/auswahl" target="_blank" rel="noopener noreferrer">Apply online <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+      </section>
+
+      <!-- ---------------- Solveig ---------------- -->
+      <section class="profile" id="solveig">
+      <div class="profile-head"><span class="profile-name">Solveig</span><a class="profile-jump" href="#frederik">↑ Frederik</a></div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">01</span> Background</h4>
+        <p>Solveig moved to Tübingen in 2014 to study computer science and never left—she fell in love with the city's cozy village feel combined with everything she needs from urban life. After completing her PhD, she transitioned to industry and now works as a specialist at a consulting company, focusing on AI, data, and AI governance.</p>
+        <p>Solveig always wanted to be a young mom—she remembers telling people at sixteen that the best age to have children was twenty-four. But when she turned twenty-four, she still felt like a child herself. The decision ultimately came from a combination of factors: a loving relationship with a partner who was determined to have a family, and a career timeline that made her realize if she waited, it would be years before she felt “settled.”</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“I don't think there's a perfect timing for having children. You've gotta manage anyways. It's gonna work out in the end. And you just have to want to do it. And then you'll find a way.”</blockquote>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">02</span> Her experience</h4>
+        <p class="qa-q">Making the most of the early years</p>
+        <blockquote><p>“For our 1st kid, we took off 6 months, both of us as family. So we were both at home for 6 months. <strong>And I loved that time.</strong>... After that, we both worked 50%, so half the day. One person worked in the morning and then the other person worked in the afternoon.”</p></blockquote>
+        <p>But she also acknowledges the pull to return to work after some time.</p>
+        <blockquote><p>“After a few months, you probably crave that other part of yourself... I was really happy to move back to work after those 6 months. <strong>I was looking forward to doing something else, not just being a mom.</strong> And I don't say this in a negative way. I just feel like there's more to me than that.”</p></blockquote>
+        <p>They took advantage of the flexible hours academia offers.</p>
+        <blockquote><p>“Since we were at university, we had the freedom to shift around our hours a little... <strong>This flexibility in the beginning made it possible for us to have a lot of family time.</strong> We only looked for a Kita for our kid when she was almost two, because we were able to split up our hours just as we liked. I really enjoyed that time in the beginning and being able to keep her at home with us that long.”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>Six months together.</strong> Solveig and her partner were both at home for the first six months, then both worked half days. Under today's rules Elterngeld pays both parents at the same time for only one month. A longer overlap is unpaid, unless you switch to ElterngeldPlus, which pays half the amount for twice as long.</p>
+          <p>A reform now before parliament, the 4+6+4 model, would change this. Each parent would get four months at 80 per cent of net pay, six more months could be split as you like at 50 per cent, and both parents could be at home at the same time again. It is planned to start in November 2027.</p>
+          <p class="aside-links">More: <a href="https://familienportal.de/familienportal/familienleistungen/elterngeld/faq/was-aendert-sich-fuer-geburten-ab-1-april-2024-beim-elterngeld-237122" target="_blank" rel="noopener noreferrer">Rules since 2024 <span class="lang" title="In German">DE</span></a> · <a href="https://www.bmbfsfj.bund.de/bmbfsfj/ministerium/gesetze/entwurf-eines-gesetzes-zur-aenderung-des-bundeselterngeld-und-elternzeitgesetzes-zur-weiterentwicklung-und-vereinfachung-des-elterngeldes-sowie-des-mutterschutzgesetzes-298792" target="_blank" rel="noopener noreferrer">The 4+6+4 draft <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <p class="qa-q">Increased productivity and new perspective</p>
+        <p>Returning part-time boosted her productivity.</p>
+        <blockquote><p>“<strong>I feel like my productivity just boosted hugely with that reduced time.</strong> So just working for 4 or 5 hours a day, making me so much more productive within these short hours that I do not think that it slowed me down in any way. I knew if I go home, I will not be able to do something and I will also not be able to work through the night and through the weekends and all these things, like it was just not possible. <strong>So I had to focus the time that I actually had.</strong>”</p></blockquote>
+        <p>Returning also gave her a fresh perspective on her accomplishments.</p>
+        <blockquote><p>“Coincidentally, it was pretty well timed with my PhD because I was done with all the technical things. And when I came back from parental leave, I only had to write things up. And this break in between was really helpful for me to get some distance from the work that I've done... When I came back, I read through my papers and I was like, <strong>I've been doing really nice things. Like, that's really cool stuff I did.</strong>”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>Half days.</strong> Solveig came back at 50 per cent. During Elternzeit you may work up to 32 hours a week. If both parents work part-time at the same time, each gets up to four extra months of ElterngeldPlus, called the Partnerschaftsbonus.</p>
+          <p class="aside-links">More: <a href="https://familienportal.de/familienportal/familienleistungen/elternzeit/faq/kann-ich-waehrend-der-elternzeit-teilzeit-arbeiten--124794" target="_blank" rel="noopener noreferrer">Part-time in Elternzeit <span class="lang" title="In German">DE</span></a> · <a href="https://familienportal.de/familienportal/familienleistungen/elterngeld/faq/was-ist-der-partnerschaftsbonus--155198" target="_blank" rel="noopener noreferrer">Partnerschaftsbonus <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <p class="qa-q">Having a supportive environment</p>
+        <p>Being among the first in their friend group to have a child turned out to be a blessing in unexpected ways.</p>
+        <blockquote><p>“So we were kind of like the 1st people in our bubble. And so we had many friends that were really excited and hyped, but still went to all the parties with like the little baby in the carrier, and <strong>we were feeling like really super cool and young parents.</strong> I enjoyed that a lot, and also had a lot of friends who were willing to help because they didn't have kids themselves, and they were still free and provided support, and that was really nice.”</p></blockquote>
+        <p>Solveig describes her academic environment as exceptionally supportive. She recalls attending a conference in Vienna with her partner and baby.</p>
+        <blockquote><p>“<strong>I had 150% support from my supervisor and colleagues.</strong> They were the best... I went to a conference in Vienna. The university would support my family to join me, so we would have the accommodation there and also part of the travel costs covered... My supervisor was able to get my partner a badge as well. So he would be able to come in and bring our baby for nursing whenever it was needed.”</p></blockquote>
+
+        <p class="qa-q">Empowerment through motherhood</p>
+        <blockquote><p>“<strong>Having a baby and especially giving birth taught me as a woman that I can do insanely hard things.</strong> It's kind of like doing the impossible thing. It feels like it's impossible and you still do it. And that gave me so much power and self-confidence. I remember walking through town and seeing other, like, mothers, and thinking, wow, these people are so strong. Like, I would actually really look at mothers and be like, in awe of their strength and their power.”</p></blockquote>
+        <p>She pushes back against the idea that motherhood makes you weaker.</p>
+        <blockquote><p>“I think many people think that in worklife it's probably a weakness being a mother and you're being probably more emotional then, having all the things. But I definitely 1000% think it makes you such a strong person... That is definitely something that has changed me and also made work relatively easier. Because being a mom is super hard. You are not more emotional but you not only regulate yourself but also your kids. <strong>I felt like I could do anything.</strong>”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Where to ask</div>
+          <p><strong>At the university,</strong> the Family Office advises all members, from doctoral candidates to professors, on combining family with research and work. It also hands out the university's reserved Kita places and can help pay for childcare during conferences.</p>
+          <p><strong>At MPI-IS,</strong> the Culture Club runs seminars on life in Germany, including one on becoming a parent here, which these boxes draw on. Max Planck staff can also use the pme Familienservice, a free service that helps find childcare.</p>
+          <p class="aside-links">More: <a href="https://uni-tuebingen.de/en/university/careers/family-and-career/" target="_blank" rel="noopener noreferrer">Family Office</a> · <a href="https://uni-tuebingen.de/en/university/equity/service/working-when-you-have-a-child/" target="_blank" rel="noopener noreferrer">Working with a child</a> · <a href="https://www.mpg.de/10542330/work-life-balance" target="_blank" rel="noopener noreferrer">MPG family service</a></p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body feature-body-tail">
+        <h4 class="qa-part"><span class="part-n">03</span> Her advice</h4>
+        <p>She notes that all the preparation and advice cannot fully prepare you.</p>
+        <blockquote><p>“But I think these things are not something you can teach by telling people. <strong>I feel like this is something you actually need to experience yourself.</strong> There are these courses on preparation for birth and preparation for parenthood and all these things. And I did them and I knew all of this theoretically. And then you're in the situation and it's still something completely new to you because it's just something you cannot fully grasp if you're not in the situation. I think it's very difficult to tell someone how it is and how hard it is to be a parent.”</p></blockquote>
+        <p>This makes her cautious about giving advice. Still, she shares what worked for her.</p>
+        <blockquote><p>“I feel very cautious with giving advice like this because it is so individual... When I chose to become a mother, I also chose to get as much out of this as possible. <strong>I chose to be very present and take this role on fully.</strong> So I wanted to have that child and I wanted to be there for as much time as possible... Eventually you need to get back to work and I also wanted to do that. At some point I felt like I also want to have these other parts of me again, outside of being a mother. So that's just the way it felt perfect for me.”</p></blockquote>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Did you know?</div>
+          <p><strong>Before the baby comes.</strong> Health insurance pays for a midwife, and you have a right to one. She visits during pregnancy and in the weeks after the birth, and midwives are booked out early, so look as soon as you know. Insurance also pays for a birth preparation class, and the hospitals hold information evenings.</p>
+          <p class="aside-links">More: <a href="https://www.hebammensuche.de/" target="_blank" rel="noopener noreferrer">Find a midwife <span class="lang" title="In German">DE</span></a></p>
+        </div>
+      </aside>
+      </div>
+      </section>
+      </article>
+
+      <div class="takepart">
+        <div class="takepart-head">
+          <div class="kicker">Take part</div>
+          <h4 class="takepart-title">This is a community magazine, so it needs the community</h4>
+        </div>
+        <ul class="takepart-list">
+          <li>
+            <span class="takepart-n">01</span>
+            <div>
+              <h5>Tell your story</h5>
+              <p>Are you a parent in Tübingen AI and happy to talk, under your name or anonymously? Write to us in <strong data-todo="slack-channel-url">#tappas</strong> on Slack.</p>
+            </div>
+          </li>
+          <li>
+            <span class="takepart-n">02</span>
+            <div>
+              <h5>Nominate someone</h5>
+              <p>Know someone whose work or path deserves a page? Send a name and one sentence.</p>
+            </div>
+          </li>
+          <li>
+            <span class="takepart-n">03</span>
+            <div>
+              <h5>Write something</h5>
+              <p>A piece, an interview, a photo, a rant, a puzzle. Issue&nbsp;#3 has room for all of it.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BY THE NUMBERS ============================ -->
+  <section class="chapter" id="numbers">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">03</span>
+        <h2>By the Numbers</h2>
+        <span class="sub">One question, answered with data</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <article id="survey">
+      <div class="kicker">Survey</div>
+      <h3 class="feature-headline">Parenthood and AI Careers</h3>
+      <p class="standfirst">Whether and when to have children is something many of us think about and rarely talk about at work. So we asked, and 49 of you answered.</p>
+      <div class="byline">By Haiwen Huang &amp; Mina Remeli · <span class="read-time" data-for="survey"></span></div>
+
+      <div class="feature-body survey-intro">
+        <p>At the start of November we sent round a short anonymous survey. It asked about many sides of parenthood and a career in AI, from wanting children to the support our workplaces offer. We got <strong class="key">49</strong> answers: <strong class="key">11 parents</strong> (one of them expecting), <strong class="key">37</strong> people without children, and one who preferred not to say. Thank you to everyone who took part: this article is built from your answers.</p>
+      </div>
+
+      <div class="brief-band" aria-label="Who answered">
+        <div class="brief-total">
+          <span class="brief-n">49</span>
+          <span class="brief-l">answers from the Tübingen AI community, late October to 19 November 2026</span>
+        </div>
+        <div class="brief-pies">
+          <figure class="pie-block">
+            <figcaption class="pie-title">Being a parent</figcaption>
+            <svg class="pie" viewBox="0 0 120 120" role="img" aria-label="Being a parent: Parents, 11; Without children, 37; Prefer not to say, 1">
+              <g stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"><path class="pie-slice" data-i="0" d="M60 60 L60.00 10.00 A50 50 0 0 0 10.64 52.02 Z" fill="#274F38" style="--dx:-3.24px;--dy:-3.81px"><title>Parents: 11 of 49</title></path><path class="pie-slice" data-i="1" d="M60 60 L10.64 52.02 A50 50 0 1 0 66.39 10.41 Z" fill="#77977A" style="--dx:2.99px;--dy:4.01px"><title>Without children: 37 of 49</title></path><path class="pie-slice" data-i="2" d="M60 60 L66.39 10.41 A50 50 0 0 0 60.00 10.00 Z" fill="#D3CBBF" style="--dx:0.32px;--dy:-4.99px"><title>Prefer not to say: 1 of 49</title></path></g>
+            </svg>
+            <ul class="pie-legend"><li data-i="0" tabindex="0"><i style="background:#274F38"></i>Parents <b>11</b></li><li data-i="1" tabindex="0"><i style="background:#77977A"></i>Without children <b>37</b></li><li data-i="2" tabindex="0"><i style="background:#D3CBBF"></i>Prefer not to say <b>1</b></li></ul>
+          </figure>
+          <figure class="pie-block">
+            <figcaption class="pie-title">Gender</figcaption>
+            <svg class="pie" viewBox="0 0 120 120" role="img" aria-label="Gender: Women, 28; Men, 21">
+              <g stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"><path class="pie-slice" data-i="0" d="M60 60 L60.00 10.00 A50 50 0 1 0 81.69 105.05 Z" fill="#274F38" style="--dx:-4.87px;--dy:1.11px"><title>Women: 28 of 49</title></path><path class="pie-slice" data-i="1" d="M60 60 L81.69 105.05 A50 50 0 0 0 60.00 10.00 Z" fill="#77977A" style="--dx:4.87px;--dy:-1.11px"><title>Men: 21 of 49</title></path></g>
+            </svg>
+            <ul class="pie-legend"><li data-i="0" tabindex="0"><i style="background:#274F38"></i>Women <b>28</b></li><li data-i="1" tabindex="0"><i style="background:#77977A"></i>Men <b>21</b></li></ul>
+          </figure>
+          <figure class="pie-block pie-block-wide">
+            <figcaption class="pie-title">Role</figcaption>
+            <svg class="pie" viewBox="0 0 120 120" role="img" aria-label="Role: PhD students, 29; Postdocs, 11; Group leaders / PIs, 2; Research engineers or staff, 2; Industry or startup, 2; Bachelor&#x27;s or Master&#x27;s students, 1; Other, 1; Not given, 1">
+              <g stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"><path class="pie-slice" data-i="0" d="M60 60 L60.00 10.00 A50 50 0 1 0 87.28 101.90 Z" fill="#1B4028" style="--dx:-4.79px;--dy:1.42px"><title>PhD students: 29 of 49</title></path><path class="pie-slice" data-i="1" d="M60 60 L87.28 101.90 A50 50 0 0 0 105.72 39.76 Z" fill="#274F38" style="--dx:4.79px;--dy:1.42px"><title>Postdocs: 11 of 49</title></path><path class="pie-slice" data-i="2" d="M60 60 L105.72 39.76 A50 50 0 0 0 99.09 28.83 Z" fill="#4A7455" style="--dx:4.28px;--dy:-2.59px"><title>Group leaders / PIs: 2 of 49</title></path><path class="pie-slice" data-i="3" d="M60 60 L99.09 28.83 A50 50 0 0 0 89.91 19.93 Z" fill="#77977A" style="--dx:3.48px;--dy:-3.59px"><title>Research engineers or staff: 2 of 49</title></path><path class="pie-slice" data-i="4" d="M60 60 L89.91 19.93 A50 50 0 0 0 78.76 13.65 Z" fill="#A3BA9D" style="--dx:2.45px;--dy:-4.36px"><title>Industry or startup: 2 of 49</title></path><path class="pie-slice" data-i="5" d="M60 60 L78.76 13.65 A50 50 0 0 0 72.68 11.64 Z" fill="#D1DFC6" style="--dx:1.58px;--dy:-4.75px"><title>Bachelor&#x27;s or Master&#x27;s students: 1 of 49</title></path><path class="pie-slice" data-i="6" d="M60 60 L72.68 11.64 A50 50 0 0 0 66.39 10.41 Z" fill="#9DA8AA" style="--dx:0.96px;--dy:-4.91px"><title>Other: 1 of 49</title></path><path class="pie-slice" data-i="7" d="M60 60 L66.39 10.41 A50 50 0 0 0 60.00 10.00 Z" fill="#D3CBBF" style="--dx:0.32px;--dy:-4.99px"><title>Not given: 1 of 49</title></path></g>
+            </svg>
+            <ul class="pie-legend"><li data-i="0" tabindex="0"><i style="background:#1B4028"></i>PhD students <b>29</b></li><li data-i="1" tabindex="0"><i style="background:#274F38"></i>Postdocs <b>11</b></li><li data-i="2" tabindex="0"><i style="background:#4A7455"></i>Group leaders / PIs <b>2</b></li><li data-i="3" tabindex="0"><i style="background:#77977A"></i>Research engineers or staff <b>2</b></li><li data-i="4" tabindex="0"><i style="background:#A3BA9D"></i>Industry or startup <b>2</b></li><li data-i="5" tabindex="0"><i style="background:#D1DFC6"></i>Bachelor&#x27;s or Master&#x27;s students <b>1</b></li><li data-i="6" tabindex="0"><i style="background:#9DA8AA"></i>Other <b>1</b></li><li data-i="7" tabindex="0"><i style="background:#D3CBBF"></i>Not given <b>1</b></li></ul>
+          </figure>
+        </div>
+      </div>
+
+      <div class="stats stats-2">
+        <div class="stat-tile">
+          <span class="stat-n">86%</span>
+          <span class="stat-bar" style="--w:86.49%" aria-hidden="true"></span>
+          <span class="stat-l">of us without children want children someday, or might</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-n">88%</span>
+          <span class="stat-bar" style="--w:87.50%" aria-hidden="true"></span>
+          <span class="stat-l">of would-be parents say their career has made them wait</span>
+        </div>
+      </div>
+
+      <!-- ---------------- 1. wanting, and waiting ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">Our careers make most of us wait, women especially</h4>
+        <p>Of the 32 who want children or might, <strong class="key">28</strong> have postponed, or thought about postponing, because of their career. For women it weighs more: <strong class="key">13 of 21</strong> say <em>significantly</em>, against <strong class="key">4 of 11</strong> men.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“Right now it looks like the wheel never stops.”
+          <footer class="pullquote-credit">— from the survey's free-text answers</footer>
+        </blockquote>
+      </aside>
+      </div>
+
+      <div class="chart chart-labelled">
+        <div class="chart-head">
+          <span class="chart-num">Figure 1</span>
+          <h4 class="chart-title">Wanting children, and postponing</h4>
+        </div>
+        <div class="chart-rows">
+        <div class="chart-row">
+          <p class="chart-q">Would you like to have children someday? <span class="chart-n">Respondents without children, n=37</span></p>
+          <p class="chart-key">
+            <span><i class="lv1"></i>Yes</span>
+            <span><i class="lv3"></i>Maybe / undecided</span>
+            <span><i class="lv5"></i>No</span>
+            <span><i class="dk"></i>Prefer not to say</span>
+          </p>
+          <div class="chart-bar" role="img" aria-label="Would you like to have children someday? Of 37 answers — Yes, 18; Maybe, 14; No, 4; Prefer not to say, 1"><span class="seg lv1" style="--w:48.6486%" title="Yes — 18 of 37"><span class="seg-n"><span class="seg-name">Yes</span> 18</span></span><span class="seg lv3" style="--w:37.8378%" title="Maybe — 14 of 37"><span class="seg-n"><span class="seg-name">Maybe</span> 14</span></span><span class="seg lv5" style="--w:10.8108%" title="No — 4 of 37"><span class="seg-n"><span class="seg-name">No</span> 4</span></span><span class="seg dk is-tiny" style="--w:2.7027%" title="Prefer not to say — 1 of 37"><span class="seg-n"></span></span></div>
+        </div>
+        <div class="chart-panel">
+          <h5 class="chart-panel-head">Has your academic career made you postpone, or think about postponing, having children?</h5>
+          <p class="chart-key chart-key-keep">
+            <span><i class="col-w-key"></i>Women (21)</span>
+            <span><i class="col-m-key"></i>Men (11)</span>
+            <span class="chart-key-note">Share of each group, among those who want children or might</span>
+          </p>
+          <div class="colchart" role="img" aria-label="Has your academic career made you postpone, or think about postponing, having children? Women (21): Yes, significantly 13, Somewhat 5, Not sure 2, No 1. Men (11): Yes, significantly 4, Somewhat 6, Not sure 1, No 0.">
+            <div class="colplot"><div class="cols"><span class="col-bar col-w" style="--h:61.90%" title="Women: 13 of 21"><span class="col-v">62%</span></span><span class="col-bar col-m" style="--h:36.36%" title="Men: 4 of 11"><span class="col-v">36%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:23.81%" title="Women: 5 of 21"><span class="col-v">24%</span></span><span class="col-bar col-m" style="--h:54.55%" title="Men: 6 of 11"><span class="col-v">55%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:9.52%" title="Women: 2 of 21"><span class="col-v">10%</span></span><span class="col-bar col-m" style="--h:9.09%" title="Men: 1 of 11"><span class="col-v">9%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:4.76%" title="Women: 1 of 21"><span class="col-v">5%</span></span><span class="col-bar col-m" style="--h:0.00%" title="Men: 0 of 11"><span class="col-v">0%</span></span></div></div>
+            <div class="colaxis"><span>Yes, significantly</span><span>Somewhat</span><span>Not sure</span><span>No</span></div>
+          </div>
+        </div>
+        </div>
+        <p class="chart-legend chart-legend-foot">With 21 women and 11 men, a single answer moves a column by five or nine points.</p>
+      </div>
+
+      <!-- ---------------- 2. what holds us back ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">Our biggest worries: falling behind, short contracts and money</h4>
+        <p>The 31 who answered picked <strong class="key">falling behind on publications</strong> (15), <strong class="key">fixed-term contracts and moving</strong> (14) and <strong class="key">salary</strong> (12) most often. <strong class="key">Age and biological timing</strong> also drew 12, ten of them from women. Nobody picked how supervisors or colleagues would react.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“The need to publish and have a good career, so as to have stability and the possibility of having kids — which itself makes the ‘falling behind’ point happen.”
+          <footer class="pullquote-credit">— a concern, in one respondent's own words</footer>
+        </blockquote>
+      </aside>
+      </div>
+
+      <div class="chart">
+        <div class="chart-head">
+          <span class="chart-num">Figure 2</span>
+          <h4 class="chart-title">Biggest concerns</h4>
+        </div>
+        <p class="chart-key">
+          <span><i class="lv2"></i>Women (20 answered)</span>
+          <span><i class="lv4"></i>Men (11 answered)</span>
+          <span class="chart-key-note">Bars out of all 31 who answered</span>
+        </p>
+        <div class="rank-rows">
+          <div class="rank-row">
+            <span class="rank-label">Falling behind on publications and career progression</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Falling behind on publications and career progression: picked by 15 of 31 — 11 women, 4 men"><span class="seg lv2" style="--w:35.4839%" title="Falling behind on publications and career progression: Women — 11 of 31"><span class="seg-n">11</span></span><span class="seg lv4" style="--w:12.9032%" title="Falling behind on publications and career progression: Men — 4 of 31"><span class="seg-n">4</span></span></div>
+            <span class="rank-n">15</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Fixed-term contracts and having to move for the next position</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Fixed-term contracts and having to move for the next position: picked by 14 of 31 — 10 women, 4 men"><span class="seg lv2" style="--w:32.2581%" title="Fixed-term contracts and having to move for the next position: Women — 10 of 31"><span class="seg-n">10</span></span><span class="seg lv4" style="--w:12.9032%" title="Fixed-term contracts and having to move for the next position: Men — 4 of 31"><span class="seg-n">4</span></span></div>
+            <span class="rank-n">14</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Age and biological timing</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Age and biological timing: picked by 12 of 31 — 10 women, 2 men"><span class="seg lv2" style="--w:32.2581%" title="Age and biological timing: Women — 10 of 31"><span class="seg-n">10</span></span><span class="seg lv4" style="--w:6.4516%" title="Age and biological timing: Men — 2 of 31"><span class="seg-n">2</span></span></div>
+            <span class="rank-n">12</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Salary and finances</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Salary and finances: picked by 12 of 31 — 6 women, 6 men"><span class="seg lv2" style="--w:19.3548%" title="Salary and finances: Women — 6 of 31"><span class="seg-n">6</span></span><span class="seg lv4" style="--w:19.3548%" title="Salary and finances: Men — 6 of 31"><span class="seg-n">6</span></span></div>
+            <span class="rank-n">12</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Not feeling personally ready</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Not feeling personally ready: picked by 8 of 31 — 5 women, 3 men"><span class="seg lv2" style="--w:16.1290%" title="Not feeling personally ready: Women — 5 of 31"><span class="seg-n">5</span></span><span class="seg lv4" style="--w:9.6774%" title="Not feeling personally ready: Men — 3 of 31"><span class="seg-n">3</span></span></div>
+            <span class="rank-n">8</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Living far from my own family</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Living far from my own family: picked by 6 of 31 — 4 women, 2 men"><span class="seg lv2" style="--w:12.9032%" title="Living far from my own family: Women — 4 of 31"><span class="seg-n">4</span></span><span class="seg lv4" style="--w:6.4516%" title="Living far from my own family: Men — 2 of 31"><span class="seg-n">2</span></span></div>
+            <span class="rank-n">6</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Long hours, deadlines and conference travel</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Long hours, deadlines and conference travel: picked by 6 of 31 — 3 women, 3 men"><span class="seg lv2" style="--w:9.6774%" title="Long hours, deadlines and conference travel: Women — 3 of 31"><span class="seg-n">3</span></span><span class="seg lv4" style="--w:9.6774%" title="Long hours, deadlines and conference travel: Men — 3 of 31"><span class="seg-n">3</span></span></div>
+            <span class="rank-n">6</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Coordinating with my partner&#x27;s career</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Coordinating with my partner&#x27;s career: picked by 6 of 31 — 3 women, 3 men"><span class="seg lv2" style="--w:9.6774%" title="Coordinating with my partner&#x27;s career: Women — 3 of 31"><span class="seg-n">3</span></span><span class="seg lv4" style="--w:9.6774%" title="Coordinating with my partner&#x27;s career: Men — 3 of 31"><span class="seg-n">3</span></span></div>
+            <span class="rank-n">6</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Housing in Tübingen</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Housing in Tübingen: picked by 2 of 31 — 1 women, 1 men"><span class="seg lv2 is-tiny" style="--w:3.2258%" title="Housing in Tübingen: Women — 1 of 31"><span class="seg-n">1</span></span><span class="seg lv4 is-tiny" style="--w:3.2258%" title="Housing in Tübingen: Men — 1 of 31"><span class="seg-n">1</span></span></div>
+            <span class="rank-n">2</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Something else, in their own words</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Something else, in their own words: picked by 2 of 31 — 2 women, 0 men"><span class="seg lv2" style="--w:6.4516%" title="Something else, in their own words: Women — 2 of 31"><span class="seg-n">2</span></span></div>
+            <span class="rank-n">2</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Finding childcare (Kita)</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Finding childcare (Kita): picked by 1 of 31 — 1 women, 0 men"><span class="seg lv2 is-tiny" style="--w:3.2258%" title="Finding childcare (Kita): Women — 1 of 31"><span class="seg-n">1</span></span></div>
+            <span class="rank-n">1</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">How supervisors or colleagues would react</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="How supervisors or colleagues would react: picked by 0 of 31 — 0 women, 0 men"></div>
+            <span class="rank-n">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------------- 3. parents ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">Every parent's story is different, but for all of them something changed</h4>
+        <p>The 11 parents felt very differently supported: supervisors and family got the warmest marks, institutions mostly a polite <em>fairly</em>, and childcare split the group. But all <strong class="key">9</strong> who answered the question now organise their work differently, and nobody said nothing had changed.</p>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box">
+          <div class="aside-heading">What helped</div>
+          <p>“Having a good midwife and birth preparation classes. Also I would recommend to reconnect with friends, family and neighbours if possible, as they provide surprisingly much help. We received many gifts of time, clothing and money.”</p>
+          <p class="aside-credit">— a parent</p>
+          <p>“Coming back to work after leave is an important transition. Be kind to yourself, and make sure to get good advice, and maybe consider working with a coach from outside our specific work bubble to make everything work smoothly.”</p>
+          <p class="aside-credit">— a parent</p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="minicharts minicharts-2">
+        <div class="minichart">
+          <div class="aside-heading">Became a parent…</div>
+          <ul class="minibars">
+              <li class="minibar-row">
+                <span class="minibar-label">During the PhD</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:36.3636%"></span></span>
+                <span class="minibar-n">4</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">As a postdoc</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:36.3636%"></span></span>
+                <span class="minibar-n">4</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">Outside academia</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:27.2727%"></span></span>
+                <span class="minibar-n">3</span>
+              </li>
+          </ul>
+          <p class="minichart-note">One of the postdocs is still expecting.</p>
+        </div>
+        <div class="minichart">
+          <div class="aside-heading">What changed, for 9 parents</div>
+          <ul class="minibars">
+              <li class="minibar-row">
+                <span class="minibar-label">When and how I organise my work</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:100.0000%"></span></span>
+                <span class="minibar-n">9</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">How many hours I work</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:88.8889%"></span></span>
+                <span class="minibar-n">8</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">How much I travel for conferences</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:88.8889%"></span></span>
+                <span class="minibar-n">8</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">What I prioritise</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:77.7778%"></span></span>
+                <span class="minibar-n">7</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">How I think about the future</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:77.7778%"></span></span>
+                <span class="minibar-n">7</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">My career plans</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:55.5556%"></span></span>
+                <span class="minibar-n">5</span>
+              </li>
+              <li class="minibar-row">
+                <span class="minibar-label">Nothing major</span>
+                <span class="minibar-track"><span class="minibar-fill" style="--w:0.0000%"></span></span>
+                <span class="minibar-n">0</span>
+              </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ---------------- 4. don't know ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">Most of us don't know what our workplace offers</h4>
+        <p>Only flexible hours are common knowledge (<strong class="key">34 of 49</strong>). On contract extensions for parents, <strong class="key">37 of 49</strong> don't know, including <strong class="key">9 of the 11 parents</strong>. Part of this is structural: we work for many employers, each with its own offers.</p>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box aside-box-ink">
+          <div class="aside-heading">Worth asking about</div>
+          <!-- TODO editors: have HR or a family office check this paragraph before release. -->
+          <p>For many fixed-term research contracts in Germany, the law (the <em>Wissenschaftszeitvertragsgesetz</em>, WissZeitVG) extends the contract by periods of parental leave and maternity protection, and raises the maximum fixed-term period by two years per child.</p>
+          <p>Whether that applies to <em>your</em> contract is a question for your HR department or family office.</p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="chart chart-labelled">
+        <div class="chart-head">
+          <span class="chart-num">Figure 3</span>
+          <h4 class="chart-title">As far as you know, does your workplace offer…</h4>
+        </div>
+        <p class="chart-key">
+          <span><i class="lv2"></i>Yes</span>
+          <span><i class="lv4"></i>No</span>
+          <span><i class="dk"></i>Don't know</span>
+          <span class="chart-key-note">All 49 respondents</span>
+        </p>
+        <div class="chart-rows">
+        <div class="chart-row">
+          <p class="chart-q">Flexible hours or remote work for parents</p>
+          <div class="chart-bar" role="img" aria-label="Flexible hours or remote work for parents. Of 49 answers — Yes, 34; No, 2; Don&#x27;t know, 13"><span class="seg lv2" style="--w:69.3878%" title="Yes — 34 of 49"><span class="seg-n"><span class="seg-name">Yes</span> 34</span></span><span class="seg lv4" style="--w:4.0816%" title="No — 2 of 49"><span class="seg-n"><span class="seg-name">No</span> 2</span></span><span class="seg dk" style="--w:26.5306%" title="Don&#x27;t know — 13 of 49"><span class="seg-n"><span class="seg-name">Don&#x27;t know</span> 13</span></span></div>
+        </div>
+        <div class="chart-row">
+          <p class="chart-q">On-site or partner childcare (Kita places)</p>
+          <div class="chart-bar" role="img" aria-label="On-site or partner childcare (Kita places). Of 49 answers — Yes, 13; No, 11; Don&#x27;t know, 25"><span class="seg lv2" style="--w:26.5306%" title="Yes — 13 of 49"><span class="seg-n"><span class="seg-name">Yes</span> 13</span></span><span class="seg lv4" style="--w:22.4490%" title="No — 11 of 49"><span class="seg-n"><span class="seg-name">No</span> 11</span></span><span class="seg dk" style="--w:51.0204%" title="Don&#x27;t know — 25 of 49"><span class="seg-n"><span class="seg-name">Don&#x27;t know</span> 25</span></span></div>
+        </div>
+        <div class="chart-row">
+          <p class="chart-q">A contact point for family matters (family office or service)</p>
+          <div class="chart-bar" role="img" aria-label="A contact point for family matters (family office or service). Of 49 answers — Yes, 14; No, 4; Don&#x27;t know, 31"><span class="seg lv2" style="--w:28.5714%" title="Yes — 14 of 49"><span class="seg-n"><span class="seg-name">Yes</span> 14</span></span><span class="seg lv4" style="--w:8.1633%" title="No — 4 of 49"><span class="seg-n"><span class="seg-name">No</span> 4</span></span><span class="seg dk" style="--w:63.2653%" title="Don&#x27;t know — 31 of 49"><span class="seg-n"><span class="seg-name">Don&#x27;t know</span> 31</span></span></div>
+        </div>
+        <div class="chart-row">
+          <p class="chart-q">Emergency or backup childcare</p>
+          <div class="chart-bar" role="img" aria-label="Emergency or backup childcare. Of 49 answers — Yes, 3; No, 10; Don&#x27;t know, 36"><span class="seg lv2" style="--w:6.1224%" title="Yes — 3 of 49"><span class="seg-n"><span class="seg-name">Yes</span> 3</span></span><span class="seg lv4" style="--w:20.4082%" title="No — 10 of 49"><span class="seg-n"><span class="seg-name">No</span> 10</span></span><span class="seg dk" style="--w:73.4694%" title="Don&#x27;t know — 36 of 49"><span class="seg-n"><span class="seg-name">Don&#x27;t know</span> 36</span></span></div>
+        </div>
+        <div class="chart-row">
+          <p class="chart-q">Contract extensions for parents on fixed-term contracts</p>
+          <div class="chart-bar" role="img" aria-label="Contract extensions for parents on fixed-term contracts. Of 49 answers — Yes, 10; No, 2; Don&#x27;t know, 37"><span class="seg lv2" style="--w:20.4082%" title="Yes — 10 of 49"><span class="seg-n"><span class="seg-name">Yes</span> 10</span></span><span class="seg lv4" style="--w:4.0816%" title="No — 2 of 49"><span class="seg-n"><span class="seg-name">No</span> 2</span></span><span class="seg dk" style="--w:75.5102%" title="Don&#x27;t know — 37 of 49"><span class="seg-n"><span class="seg-name">Don&#x27;t know</span> 37</span></span></div>
+        </div>
+        </div>
+      </div>
+
+      <!-- ---------------- 5. manageable ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">More than half of us think combining an AI career with children is hard</h4>
+        <p>On a scale from 1 (very hard) to 5 (very manageable), <strong class="key">26 of 49</strong> chose 1 or 2, and only <strong class="key">10</strong> chose 4 or 5. Parents are slightly more optimistic: 2.9 against 2.3 on average.</p>
+      </div>
+      </div>
+
+      <div class="chart">
+        <div class="chart-head">
+          <span class="chart-num">Figure 4</span>
+          <h4 class="chart-title">How manageable is combining an AI career with children?</h4>
+        </div>
+        <p class="chart-legend">
+          <span class="chart-ramp" aria-hidden="true"><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i><i class="lv5"></i></span>
+          Five steps, dark to light, from “very hard” to “very manageable”. Each bar is stretched to the width of its own group.
+        </p>
+        <div class="chart-rows">
+        <div class="chart-row chart-row-scale">
+          <p class="chart-q">Everyone <span class="chart-n">n=49</span></p>
+          <div class="chart-scale">
+            <span class="chart-anchor">Very hard</span>
+            <div class="chart-bar" role="img" aria-label="How manageable does it seem to combine an academic career in AI with raising children? Everyone. Of 49 answers — 1 of 5 (very hard), 12; 2 of 5, 14; 3 of 5, 13; 4 of 5, 9; 5 of 5 (very manageable), 1"><span class="seg lv1" style="--w:24.4898%" title="1 of 5 (very hard) — 12 of 49"><span class="seg-n">12</span></span><span class="seg lv2" style="--w:28.5714%" title="2 of 5 — 14 of 49"><span class="seg-n">14</span></span><span class="seg lv3" style="--w:26.5306%" title="3 of 5 — 13 of 49"><span class="seg-n">13</span></span><span class="seg lv4" style="--w:18.3673%" title="4 of 5 — 9 of 49"><span class="seg-n">9</span></span><span class="seg lv5 is-tiny" style="--w:2.0408%" title="5 of 5 (very manageable) — 1 of 49"><span class="seg-n">1</span></span></div>
+            <span class="chart-anchor chart-anchor-hi">Very manageable</span>
+          </div>
+        </div>
+        <div class="chart-row chart-row-scale">
+          <p class="chart-q">Without children <span class="chart-n">n=37</span></p>
+          <div class="chart-scale">
+            <span class="chart-anchor">Very hard</span>
+            <div class="chart-bar" role="img" aria-label="How manageable does it seem to combine an academic career in AI with raising children? Without children. Of 37 answers — 1 of 5 (very hard), 10; 2 of 5, 11; 3 of 5, 10; 4 of 5, 6; 5 of 5 (very manageable), 0"><span class="seg lv1" style="--w:27.0270%" title="1 of 5 (very hard) — 10 of 37"><span class="seg-n">10</span></span><span class="seg lv2" style="--w:29.7297%" title="2 of 5 — 11 of 37"><span class="seg-n">11</span></span><span class="seg lv3" style="--w:27.0270%" title="3 of 5 — 10 of 37"><span class="seg-n">10</span></span><span class="seg lv4" style="--w:16.2162%" title="4 of 5 — 6 of 37"><span class="seg-n">6</span></span></div>
+            <span class="chart-anchor chart-anchor-hi">Very manageable</span>
+          </div>
+        </div>
+        <div class="chart-row chart-row-scale">
+          <p class="chart-q">Parents and expecting <span class="chart-n">n=11</span></p>
+          <div class="chart-scale">
+            <span class="chart-anchor">Very hard</span>
+            <div class="chart-bar" role="img" aria-label="How manageable does it seem to combine an academic career in AI with raising children? Parents and expecting. Of 11 answers — 1 of 5 (very hard), 2; 2 of 5, 2; 3 of 5, 3; 4 of 5, 3; 5 of 5 (very manageable), 1"><span class="seg lv1" style="--w:18.1818%" title="1 of 5 (very hard) — 2 of 11"><span class="seg-n">2</span></span><span class="seg lv2" style="--w:18.1818%" title="2 of 5 — 2 of 11"><span class="seg-n">2</span></span><span class="seg lv3" style="--w:27.2727%" title="3 of 5 — 3 of 11"><span class="seg-n">3</span></span><span class="seg lv4" style="--w:27.2727%" title="4 of 5 — 3 of 11"><span class="seg-n">3</span></span><span class="seg lv5" style="--w:9.0909%" title="5 of 5 (very manageable) — 1 of 11"><span class="seg-n">1</span></span></div>
+            <span class="chart-anchor chart-anchor-hi">Very manageable</span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- ---------------- 6. what would help ---------------- -->
+      <div class="grid" style="margin-top:34px">
+      <div class="feature-body feature-body-tail">
+        <h4 class="finding">What would help most: a practical guide</h4>
+        <p>Nobody chose <em>nothing needed</em>. A guide to Kita, Elterngeld, contracts and paperwork came first, picked by <strong class="key">30 of 43</strong>.</p>
+      </div>
+      </div>
+
+      <div class="chart">
+        <div class="chart-head">
+          <span class="chart-num">Figure 5</span>
+          <h4 class="chart-title">What the community could do</h4>
+          <p class="chart-say">Select all that apply; 43 answered.</p>
+        </div>
+        <div class="rank-rows">
+          <div class="rank-row">
+            <span class="rank-label">A practical guide: Kita, Elterngeld, contracts, paperwork</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="A practical guide: Kita, Elterngeld, contracts, paperwork: 30 of 43"><span class="seg lv2" style="--w:69.7674%" title="A practical guide: Kita, Elterngeld, contracts, paperwork — 30 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">30</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">A babysitting or childcare-sharing network</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="A babysitting or childcare-sharing network: 25 of 43"><span class="seg lv2" style="--w:58.1395%" title="A babysitting or childcare-sharing network — 25 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">25</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Family-friendly events (daytime, kids welcome)</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Family-friendly events (daytime, kids welcome): 21 of 43"><span class="seg lv2" style="--w:48.8372%" title="Family-friendly events (daytime, kids welcome) — 21 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">21</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Conversations between parents and people considering it</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Conversations between parents and people considering it: 14 of 43"><span class="seg lv2" style="--w:32.5581%" title="Conversations between parents and people considering it — 14 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">14</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">More stories like this in TAPPAS</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="More stories like this in TAPPAS: 13 of 43"><span class="seg lv2" style="--w:30.2326%" title="More stories like this in TAPPAS — 13 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">13</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">A parents&#x27; meetup or Slack channel</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="A parents&#x27; meetup or Slack channel: 7 of 43"><span class="seg lv2" style="--w:16.2791%" title="A parents&#x27; meetup or Slack channel — 7 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">7</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Something else, in their own words</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Something else, in their own words: 5 of 43"><span class="seg lv2" style="--w:11.6279%" title="Something else, in their own words — 5 of 43"><span class="seg-n"></span></span></div>
+            <span class="rank-n">5</span>
+          </div>
+          <div class="rank-row">
+            <span class="rank-label">Nothing needed</span>
+            <div class="chart-bar chart-bar-thin" role="img" aria-label="Nothing needed: 0 of 43"></div>
+            <span class="rank-n">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------------- free text ---------------- -->
+      <div class="feature-body feature-body-tail" style="margin-top:34px">
+        <h4 class="finding">Your questions, and your advice</h4>
+        <p>We also asked for one piece of advice, or one question. A selection, in four threads, lightly corrected for spelling and not attributed.</p>
+      </div>
+
+      <div class="survey-quote-groups">
+
+        <section class="quote-group">
+          <h4 class="quote-group-head"><span class="quote-group-n">01</span> When is the right time?</h4>
+          <p class="quote-group-say">The question asked most often has no good answer. One parent answered it anyway.</p>
+          <div class="survey-quotes">
+            <blockquote><p>“Is there a <strong>best time point to have kids</strong> in an academic career, or not really?”</p></blockquote>
+            <blockquote><p>“<strong>Be brave!</strong> Not all of your plans will work out, but <strong>delaying plans and goals indefinitely for ‘when the time will be right’ is the most likely way of never realizing them</strong>. You can't necessarily control whether you'll get that professorship or tenure, and you can't control what you'll experience along the way, but you can decide whether to become a parent and when — and <strong>kids will teach you more flexibility than academia ever could!</strong>”</p></blockquote>
+          </div>
+        </section>
+
+        <section class="quote-group">
+          <h4 class="quote-group-head"><span class="quote-group-n">02</span> Fix the structure</h4>
+          <p class="quote-group-say">Some answers rejected the premise that a meetup could solve this, and asked for money, stability and childcare instead.</p>
+          <div class="survey-quotes">
+            <blockquote><p>“Are you kidding me with these options?! <strong>More money and less stress and uncertainty is the only real answer.</strong>”</p></blockquote>
+            <blockquote><p>“<strong>On-site and emergency childcare is not really existent</strong> / long procedure / hard to come by. If the AI Center cares about retaining or getting more primary caregivers in research positions, <strong>they should make arrangements about childcare</strong>.”</p></blockquote>
+          </div>
+        </section>
+
+        <section class="quote-group">
+          <h4 class="quote-group-head"><span class="quote-group-n">03</span> The gender gap</h4>
+          <p class="quote-group-say">The numbers above did not go unnoticed by the people living them.</p>
+          <div class="survey-quotes">
+            <blockquote><p>“There have been studies that male professors profit from having children (they might seem more approachable), while female professors get penalized for it (they don't have time for work anymore). It would be interesting to understand whether this also happens at an earlier level. For example, <strong>I know several male colleagues who have or are having kids, but none of my female colleagues have kids. Why do the women decide to postpone while the men don't?</strong>”</p></blockquote>
+            <blockquote><p>“Being a woman and wanting to have kids, <strong>I would love to know what women with kids in academia did to balance it</strong> and the work, as usually the mother has more responsibilities, or feels more responsible.”</p></blockquote>
+          </div>
+        </section>
+
+        <section class="quote-group">
+          <h4 class="quote-group-head"><span class="quote-group-n">04</span> Not everyone becomes a parent</h4>
+          <p class="quote-group-say">Infertility and fertility treatment are almost never part of this conversation. And not everyone wants children.</p>
+          <div class="survey-quotes">
+            <blockquote><p>“Factor in that <strong>the decision to have kids and ultimately being able to have kids are two separate things</strong>. Ideally, academic structures would support both founding a family and employees who are facing uncertainty about whether they could or will become parents.”</p></blockquote>
+            <blockquote><p>“No advice or question, but thank you for considering this topic. This is a non-trivial and very important (for many) topic. <strong>And thank you for being respectful of those who may not want children, too!</strong>”</p></blockquote>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="takepart">
+        <div class="takepart-head">
+          <div class="kicker">What happens next</div>
+          <h4 class="takepart-title">You asked for it. Help us build it.</h4>
+        </div>
+        <ul class="takepart-list">
+          <li>
+            <span class="takepart-n">01</span>
+            <div>
+              <h5>A practical guide</h5>
+              <p>30 of you asked for one: Kita, Elterngeld, contracts and paperwork, per employer. Been through it? Tell us in <strong data-todo="slack-channel-url">#tappas</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="takepart-n">02</span>
+            <div>
+              <h5>Parents, in their own words</h5>
+              <p>Our conversations with parents in Tübingen's AI labs are in <a href="#people">People</a>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="takepart-n">03</span>
+            <div>
+              <h5>Ask the people who decide</h5>
+              <p>Contract extensions, emergency childcare, a family office: if you don't know, ask. The answer helps the next person too.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="method-note"><strong>About the data.</strong> The survey ran as an anonymous Tally form. It is not a representative sample: people who care about the topic are more likely to answer, so most figures give counts rather than percentages. Most of the 51 submissions arrived after the call went out on 2 November; the last came in on 19 November. We removed two early entries from before the launch. The form routed people to different pages: parents, people without children, and everyone. So the number answering each question differs, and is given with each figure. Survey design and analysis: Haiwen Huang &amp; Mina Remeli.</p>
+      </article>
+
+      <aside class="promo" id="postdoc-survey" aria-labelledby="postdoc-survey-title">
+        <div class="promo-main">
+          <div class="kicker kicker-mint">Take part · Postdocs in Germany</div>
+          <h3 class="promo-title" id="postdoc-survey-title">The first German-wide postdoc survey</h3>
+          <p>If you are a postdoc in Germany, the <strong>German Postdoc Network</strong> is asking for half an hour of your time. Its survey covers working conditions, experiences and career paths across all kinds of institution, discipline and contract. The results will be published, and shared with bodies such as the BMBF and the DFG.</p>
+          <div class="promo-actions">
+            <a class="promo-btn" href="https://www.soscisurvey.de/gpn_survey_2026_eng/" target="_blank" rel="noopener noreferrer">Take the survey (English)</a>
+            <a class="promo-btn promo-btn-ghost" href="https://www.soscisurvey.de/gpn_survey_2026_de/" target="_blank" rel="noopener noreferrer">Zur Umfrage (Deutsch)</a>
+            <a class="promo-more" href="https://germanpostdoc.net/the-first-german-wide-postdoc-survey/" target="_blank" rel="noopener noreferrer">Why they are asking →</a>
+          </div>
+        </div>
+        <dl class="promo-facts">
+          <div><dt>Open until</dt><dd>18 Dec 2026</dd></div>
+          <div><dt>Questions</dt><dd>All optional</dd></div>
+          <div><dt>Answers</dt><dd>Anonymised</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================ STARTUPS ============================ -->
+  <section class="chapter chapter-warm" id="startups">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">04</span>
+        <h2>Startups</h2>
+        <span class="sub">New ventures out of the Tübingen AI community</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <article id="kesai">
+      <div class="split split-wide">
+        <div>
+          <div class="kicker">Inside · Non-profit startup</div>
+          <h3 class="feature-headline">Inside KE:SAI</h3>
+          <p class="standfirst">Tübingen's newest physical AI startup is trying to reach the frontier of self-driving — and to open source everything it builds.</p>
+          <div class="byline">Interview by Haiwen Huang · <span class="read-time" data-for="kesai"></span></div>
+        </div>
+        <figure class="fig">
+          <div class="ph ph-3-2">
+            <img src="images/kesai/founders.jpg" alt="The five KE:SAI founders in matching black KE:SAI T-shirts, arms around each other's shoulders, in front of a white wall" loading="lazy">
+          </div>
+          <figcaption class="figcaption">
+            <span class="fignum">Figure 6 |</span> The founding team of KE:SAI: <a href="https://www.linkedin.com/in/andreas-geiger-658b24269/" target="_blank" rel="noopener noreferrer">Andreas Geiger</a> (CEO), <a href="https://www.linkedin.com/in/kchitta/" target="_blank" rel="noopener noreferrer">Kashyap Chitta</a> (CTO) and <a href="https://www.linkedin.com/in/bernhard-sch%C3%B6lkopf-732969238/" target="_blank" rel="noopener noreferrer">Bernhard Schölkopf</a>, with co-founders <a href="https://www.linkedin.com/in/bernhard-jaeger-289b65160/" target="_blank" rel="noopener noreferrer">Bernhard Jaeger</a> and <a href="https://www.linkedin.com/in/daniel-dauner/" target="_blank" rel="noopener noreferrer">Daniel Dauner</a>.
+            <span class="credit">Photo: KE:SAI</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body">
+        <p>KE:SAI — Kyutai ELLIS Scalable Autonomous Intelligence — builds world models, simulation and self-driving policies, and releases them openly. Unlike most startups, it is funded by donations and set up as a non-profit research institute, making it especially inspiring.</p>
+        <p>In July I interviewed three of its founders separately: <strong>Andreas Geiger</strong>, who holds the chair for Autonomous Vision at the University of Tübingen and is on leave to serve as CEO; <strong>Kashyap Chitta</strong>, who finished his PhD in the same group, spent a year at NVIDIA's autonomous-driving research group and returned as CTO; and <strong>Bernhard Jaeger</strong>, who finished his PhD this year. A young startup moves fast, and some things will have changed since then, but their answers still show what KE:SAI is trying to do, and why. They are grouped by theme below.</p>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box">
+          <div class="aside-heading">KE:SAI in brief</div>
+          <dl class="brief">
+            <dt>Announced</dt><dd>20 May 2026, a partnership of <a href="https://kyutai.org/" target="_blank" rel="noopener noreferrer">kyutai</a> (Paris) and ELLIS Tübingen</dd>
+            <dt>Legal form</dt><dd>Non-profit research institute, donation-funded</dd>
+            <dt>Sites</dt><dd>Tübingen and Paris</dd>
+            <dt>Founders</dt><dd>Andreas Geiger (CEO), Kashyap Chitta (CTO), Bernhard Schölkopf, Bernhard Jaeger and Daniel Dauner</dd>
+            <dt>Focus</dt><dd>Physical AI: world models, simulation, end-to-end driving policies, released openly</dd>
+          </dl>
+        </div>
+      </aside>
+      </div>
+
+      <blockquote class="pullquote">
+        <p>“We believe something like the Linux of self-driving has to be established.”</p>
+      </blockquote>
+
+      <div class="grid">
+      <div class="feature-body">
+        <h4 class="qa-part">The mission</h4>
+        <p class="qa-q">What gap is KE:SAI trying to fill?</p>
+        <p><strong>Geiger:</strong> In our field there's academic research, and there's frontier-AI-lab research, and there's very little connection in between. The community is huge, but the frontier is driven primarily by a few siloed labs — and as the labs get bigger, they become less and less open. <strong>I'm fundamentally convinced that to solve these really challenging problems, we need the whole community.</strong></p>
+        <p>And in Europe we have the additional problem that we are behind. The European economy becomes more and more dependent on external AI suppliers from China and the US — despite the fact that we have the talent in Europe. And all the science and research in Europe depends on the welfare of the economy, because it's financed through taxes. So it's not just the companies that need to survive; the whole economy needs to survive.</p>
+        <p>Look at the most popular operating system today: it thrived through the open-source community. So we believe something like the Linux of self-driving has to be established, and we want to drive that progress together with the community. There's Autoware, and there's comma.ai, but toward real frontier self-driving policies there's nothing open.</p>
+
+        <p class="qa-q">The best published result for long-range urban driving without intervention needed around 80,000 hours of proprietary data, and the model can't be released. KE:SAI has roughly 2,000 hours of open data. Is closing that gap the bet?</p>
+        <p><strong>Geiger:</strong> I think so. Even with these enormous resources the big labs are spending, they still have a hard time generalizing to the long tail. And it's even worse: only a handful of labs have the financial resources to do this very large-scale training. Humans are orders of magnitude more efficient.</p>
+        <p>And I think it's healthy to have a little bit of a bottleneck. We are not as bottlenecked as the university, where we couldn't do this type of research at all — we have much more compute. But we have much less compute than Wayve, Waymo and so on. We try to achieve some of the same performance with much less data and compute, and interesting research has to happen to make that possible. Once we achieve it, we can probably scale the technology much more easily.</p>
+
+        <h4 class="qa-part">How it started</h4>
+        <p class="qa-q">KE:SAI was announced in May 2026. When did it actually begin?</p>
+        <p><strong>Jaeger:</strong> Two things came together. One was technological: there were developments that made it plausible that you could build a self-driving car with much less funding than the big labs have — so that you could actually do this in a non-profit environment. In self-play simulation you can train with trillions of samples in a week, which is not possible with real data.</p>
+        <p>The other was the need. We try to do things that are needed but that others don't want to do: doing things openly, including the research. This is especially the case for autonomous driving.</p>
+        <p><strong>Geiger:</strong> We had already had longer discussions, in particular with Bernhard Jaeger, on establishing a non-profit to do research in this space, because there's so much closed research happening in physical AI. We had already drafted a first proposal. We just weren't sure there would be any donors interested in supporting it.</p>
+
+        <p class="qa-q">And how did it finally become a feasible plan?</p>
+        <p><strong>Geiger:</strong> We were in a meeting with board members from kyutai — an open-science lab in France, well funded through private donors — and it turned out they wanted to expand from their audio background to physical AI and world models, and to Germany in particular. There's always a lot of talk about the Franco-German partnership, yet relatively little actually happens; Europe stays very fragmented. We think the best way to solve this is not top-down but bottom-up. So we said: why don't we just do something together? And they said: if you commit fully, we do this together and give you initial funding.</p>
+
+        <p class="qa-q">How did the plan change once the money was there?</p>
+        <p><strong>Jaeger:</strong> The initial plan had to be extremely focused, just to have a chance at enough money. That changed once Andreas came. His strategy got us more funding than I thought we would get, and then we asked Kashyap, and we diversified. In the beginning we had one branch that might succeed, and the plan was to go all in on it. Now we have several, so if one fails we still have plan B and plan C.</p>
+        <p><strong>Chitta:</strong> The first version of the plan was narrow — a five-year push at a specific, promising solution, with very little room to explore new frontiers.</p>
+        <p>When more funding was available, the plan could broaden. By February 2026 we had discussed the inclusion of PhD positions. I thought that having some motivated junior researchers with diverse backgrounds as part of the team would be critical. It would keep us learning, help train a new generation of experts, and increase the chances we make major breakthroughs. The research scope could also broaden to general world modeling for physical AI.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“We try to achieve some of the same performance with much less data and compute, and interesting research has to happen to make that possible.”</blockquote>
+        <blockquote class="rail-quote">“Why don't we just do something together?”</blockquote>
+        <blockquote class="rail-quote">“Having some motivated junior researchers with diverse backgrounds as part of the team would be critical.”</blockquote>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body">
+        <h4 class="qa-part">What they are working on</h4>
+        <p class="qa-q">Where does an efficiency gain of that size actually come from?</p>
+        <p><strong>Chitta:</strong> We will need to do the research here; there is no existing approach that gets us the gains we need. However, we are working on some initial directions.</p>
+        <p><strong>First, we believe in simulation.</strong> We aim to make simulators more useful and, at the same time, less compute-intensive. Those two usually pull against each other, which is exactly why it is research. Simulators turn compute into data, which gives us a scalable way to increase data quantity while keeping costs low.</p>
+        <p><strong>Second, we believe that active on-policy data is worth far more per hour than the passive logged data that most physical AI efforts are collecting today.</strong> Recorded human driving almost never shows a mistake being corrected, because the driver rarely makes one, and never deliberately. On-policy data collected by a policy while it is learning contains recovery.</p>
+        <p><strong>The third is inductive biases during learning.</strong> We favor introducing these into the model through the data pipeline rather than through architectures. Instead of hand-designing structure, you stage the training — different types of data at different stages, analogous to how large language model pipelines are built. This can significantly improve data and compute efficiency.</p>
+
+        <p class="qa-q">The lab talks about physical AI, but everything here is driving.</p>
+        <p><strong>Jaeger:</strong> Right now all our research directions are tested on the autonomous driving task. We put “physical AI” on it because we work on generic methods — they can also be applied to other robots. But we don't have the capacity to try and test on ten different robotics tasks. Driving is hard enough that we get a good signal.</p>
+
+        <p class="qa-q">And how about the research vehicle that arrived in July?</p>
+        <p><strong>Geiger:</strong> It's for small-scale data collection and closed-loop testing in the real world. We want to do 99% in simulation, but we always need the real-world feedback — through our own car, and through collaborations: a lot of companies are interested in giving us access to their fleet so we can test our algorithms on it, or giving us their data and opening it to the community together with us. The first target is a baseline of 30 kilometres between infractions, which the top labs can now achieve relatively easily. But for us, it's a new sensor setup, on which we're already a little out of domain, and with much less data.</p>
+        <figure class="fig fig-video">
+          <div class="ph ph-16-9 ph-video">
+            <video controls playsinline preload="none" poster="images/kesai/vehicle-poster.jpg" aria-label="The KE:SAI research vehicle on its first drives around Tübingen">
+              <source src="images/kesai/vehicle.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="figcaption">
+            <span class="fignum">Video |</span> The research vehicle arrived on 17 July: a VW ID.7 that SafeAD fitted with 10 cameras, 5 LiDARs and 6 radars. More in KE:SAI's post <a href="https://kesai.eu/blog/2026-07-17-vehicle-premiere/" target="_blank" rel="noopener noreferrer">“It's Getting Real”</a>.
+            <span class="credit">Video: KE:SAI</span>
+          </figcaption>
+        </figure>
+
+        <h4 class="qa-part">Why not a university, and why not a company</h4>
+        <p class="qa-q">What can this lab do that a university group cannot?</p>
+        <p><strong>Geiger:</strong> Compute, of course — despite the university having a big cluster, there are so many users that in the end you don't get the compute.</p>
+        <p>Then, the classical PhD is very focused on the six-month publication cycle. That doesn't work so well with frontier AI, where you need multiple people, very focused, working on something where publication is not the primary focus — the primary focus is to advance the frontier, and the publication is a byproduct.</p>
+        <p>Third, at the university it's very difficult to hire postdocs, because the postdoc salary level is limited — barely more than the PhD salary. Most of the people we'd like to hire just prefer to go to US tech companies. Of course we don't provide the same benefits as they would get there, but we are competitive enough that a larger fraction of our team can be permanent staff rather than PhD students. It's also much easier for us to hire a scientific coordinator, or somebody dedicated to the hardware or the cluster, which we simply can't at the university.</p>
+
+        <p class="qa-q">And why not a for-profit? Why no compromise on the non-profit form?</p>
+        <p><strong>Jaeger:</strong> Why go with a compromise? There are over a hundred companies working for-profit to develop self-driving technology. <strong>If we want to achieve something that others haven't been able to achieve, we need to do something different</strong> — and I think that has to start at the structural level of the company.</p>
+
+        <p class="qa-q">An open lab still competes with closed ones.</p>
+        <p><strong>Jaeger:</strong> Yes, but it's okay to be late. DeepSeek gave the same performance as GPT-4 about a year later. But it was a big revolution because it was open, because it was free. If we are two years behind and we open something with Tesla-level performance, that still creates tremendous value. Whereas if we build a closed project and we're two years behind, that's not going to create much value for humanity.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“We want to do 99% in simulation, but we always need the real-world feedback.”</blockquote>
+        <blockquote class="rail-quote">“The primary focus is to advance the frontier, and the publication is a byproduct.”</blockquote>
+        <blockquote class="rail-quote">“If we are two years behind and we open something with Tesla-level performance, that still creates tremendous value.”</blockquote>
+      </aside>
+      </div>
+
+      <blockquote class="pullquote">
+        <p>“Open-sourcing our findings, models and datasets changes who can participate.”</p>
+      </blockquote>
+
+      <div class="grid">
+      <div class="feature-body">
+        <h4 class="qa-part">What “open” actually means</h4>
+        <p class="qa-q">Economically, why would open-sourcing everything work?</p>
+        <p><strong>Chitta:</strong> End-to-end driving policies are extraordinarily expensive to train, which is why I think the best of them are closed. But there is a large proportion of the industry that stands to gain immensely from the availability of a neutral, open stack. Open-sourcing our findings, models and datasets changes who can participate. As we see with LLMs, smaller companies can build on open research instead of rebuilding it from nothing. And the team who did the original work can commercialize an open stack by being the ones who can deliver the most efficient, highest-throughput implementation of it. That is an advantage you have to keep earning, which I think is healthy.</p>
+        <p>So openness here is an accelerant. And it is not only about driving. If the tools are good enough to serve as a blueprint, other fields can pick them up — industrial robotics, construction, micromobility, and others.</p>
+
+        <p class="qa-q">Who is the open stack for, once it exists?</p>
+        <p><strong>Geiger:</strong> <strong>It democratizes the technology.</strong> Think about robotaxis: they're more and more available, but there is no robotaxi in India — and the largest number of accidents and fatalities happens in India. The technology is unequally distributed over the world. And there are 200 car manufacturers, of which only a small fraction actually benefit from self-driving technology.</p>
+        <p><strong>Jaeger:</strong> All the good self-driving software is in extremely premium cars. So one hope I have is that open-sourcing everything we can gets this technology into lower-end cars as well, because software has a much lower total cost of ownership.</p>
+        <p><strong>Chitta:</strong> There is also a technical reason to care about the rest of the world, not only an ethical one: if you want something that generalizes, you need data from places where traffic behaves differently. Having an open stack incentivizes deployments in places which could provide data that is far more valuable than collecting more from existing deployments.</p>
+
+        <h4 class="qa-part">The first months</h4>
+        <p class="qa-q">What has founding an institution actually consumed?</p>
+        <p><strong>Geiger:</strong> Currently <em class="ed-insert">[in July; see his October update below]</em>, I mostly have one hour to do actual work, and the remaining seven hours are the rest. It took us six weeks to set up a bank account — we wrote maybe fifty emails and had ten meetings, just to set up a bank account. And there are many of these things: insurance, all the legal stuff. A non-profit is also much more complex than a for-profit — you need audits and all the legal structure in place.</p>
+        <p>Hiring is very time-intensive. If you just do interviews for three months, you don't get any work done. So you need to think: do you want to hire, or do you want to work?</p>
+        <p class="qa-note"><em>Update, October: “This has changed. I do 50/50 now. And I do have actually much more time to work on the methods myself, which is a lot of fun.”</em></p>
+        <p><strong>Jaeger:</strong> The beginning was just organisational. I took responsibility for the compute cluster and the infrastructure. What we ended up doing is renting compute for a year — when you buy a cluster it takes time to build it up, so renting is the only way to get it fast. And for next year we've ordered GPUs to build our own and co-locate them in a data centre. It consumed most of my time in the first three months. But now that's over, and we've done some hiring, so I have much more time for actual research.</p>
+
+        <p class="qa-q">What does the structure look like inside?</p>
+        <p><strong>Jaeger:</strong> We have a flat hierarchy. Everyone's opinion matters, from undergraduate intern to permanent staff. Important strategic decisions are made jointly by the co-founders.</p>
+        <p><strong>Chitta:</strong> There are around ten projects running, and much of my job is to be the bridge between them. We generally collaborate with other groups doing great open science, and aim to publish longer-term, high-impact results. I am also starting as a Principal Investigator at ELLIS, where the world models developed at KE:SAI, and the technical know-how on how they are built, can be tested on new domains.</p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“Openness here is an accelerant.”</blockquote>
+        <blockquote class="rail-quote">“Having an open stack incentivizes deployments in places which could provide data that is far more valuable than collecting more from existing deployments.”</blockquote>
+        <blockquote class="rail-quote">“We have a flat hierarchy. Everyone's opinion matters, from undergraduate intern to permanent staff.”</blockquote>
+        <figure class="fig rail-fig">
+          <div class="ph ph-3-4">
+            <img src="images/kesai/cluster.jpg" alt="Two members of the KE:SAI team standing on either side of an open server rack full of GPU nodes" loading="lazy">
+          </div>
+          <figcaption class="figcaption">
+            <span class="fignum">Figure 7 |</span> Since the interview, KE:SAI's first own cluster nodes have gone live: 64 RTX PRO 6000 GPUs. Bernhard Jaeger and Daniel Dauner took them from zero to a working SLURM cluster in three days.
+            <span class="credit">Photo: KE:SAI</span>
+          </figcaption>
+        </figure>
+      </aside>
+      </div>
+
+      <div class="grid">
+      <div class="feature-body">
+        <h4 class="qa-part">What comes next</h4>
+        <p class="qa-q">What does the coming year look like concretely?</p>
+        <p><strong>Geiger:</strong> In the collaborations with external partners that we have been starting recently — NVIDIA, Valeo and NYU, amongst others — they have their own engineers and AI teams. We can't put our technology on their fleet ourselves, so we rely on their people, but we get the feedback on what needs to change and how to improve our policies. And along the way we also want to collect more funding, so we can expand.</p>
+
+        <p class="qa-q">How long will Andreas stay on as full-time CEO?</p>
+        <p><strong>Geiger:</strong> It's not completely determined how long I stay here full-time. At least a year, maybe five. Once the organisation runs smoothly, it's okay to have an external hire who primarily takes care of the administrative side, and my role would be more on the scientific side again — I'll always be involved, at least 20%, even in the long term. At the moment I see myself as a catalyst, to set it up.</p>
+        <p><strong>Jaeger:</strong> The administrative work is going to wind down rapidly now. What matters is that Andreas is here right now as a full-time CEO — if we didn't have him, we wouldn't be able to hire this world-class talent. A year from now, at 20%, it doesn't risk the life of KE:SAI.</p>
+
+        <p class="qa-q">And if it works? Say the technology is there — what happens to it then?</p>
+        <p><strong>Geiger:</strong> Even when the technology is ripe, there's still a large gap from research to commercialization. That could be done by the companies in-house, or by some translational company — a for-profit that takes our technology, which could be spun off from us, or an external entity we collaborate closely with. There are all these additional questions: legislation, and for fleets, depots, maintenance, ride-hailing apps. That's not our focus. Our focus is the core technology, pushing it as far as possible in the open space.</p>
+        <p>kyutai — our mother company, in a way — has already instantiated this. They call it the “fluid model.” They developed audio technology as an open-science lab, then spun off Gradium in November or December last year, with a $70 million seed round, to commercialize the technology. There's even the possibility for employees to work half-time in the for-profit and half-time in the non-profit.</p>
+
+        <p class="qa-q">And what happens to the lab itself in that scenario?</p>
+        <p><strong>Geiger:</strong> The research entity should still exist, because it needs to focus on the next research challenges. There is a large number of important problems that society has to tackle in the next decades. Research organizations like ours are ideally suited to do so.</p>
+
+        <p class="qa-note"><em>These interviews were conducted separately in Tübingen in July 2026. They have been edited and condensed for clarity.</em></p>
+      </div>
+      <aside class="article-rail">
+        <blockquote class="rail-quote">“At the moment I see myself as a catalyst.”</blockquote>
+        <blockquote class="rail-quote">“Our focus is the core technology, pushing it as far as possible in the open space.”</blockquote>
+      </aside>
+      </div>
+
+      <!-- TODO editors: a "Get involved" box (KE:SAI website, open positions, how
+           students and researchers in Tübingen can contribute), once Andreas sends it. -->
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ RESEARCH ============================ -->
+  <section class="chapter" id="research">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">05</span>
+        <h2>Research</h2>
+        <span class="sub">The talk series of the Tübingen AI community</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div class="kicker">Community · Talk series</div>
+      <h3 class="feature-headline">FridayTalks</h3>
+      <p class="standfirst">Once a month, on a Friday at five, researchers from across Tübingen share what they are working on, and the rest of us find out what the group next door is up to.</p>
+      <div class="byline">By the FridayTalks team</div>
+
+      <div class="grid">
+      <div>
+        <div class="feature-body">
+          <p>Since the last issue, FridayTalks has hosted twelve talks over four Fridays, from reinforcement-learning theory to particle physics to the security of reasoning models. The talks are in the lecture hall at MvL1, with food and drinks supported by the <a href="https://tuebingen.ai" target="_blank" rel="noopener noreferrer">Tübingen AI Center</a>, and most of them land on the <a href="https://www.youtube.com/@FridayTalksTuebingen" target="_blank" rel="noopener noreferrer">YouTube channel</a> afterwards.</p>
+          <h4 class="qa-part">Call for talks</h4>
+          <p>Any topic related to AI research is welcome. We especially want to give overlooked ideas more visibility, so talks on work that is under submission, or has been rejected, are strongly encouraged. Sign up via <a href="https://fridaytalks.github.io/" target="_blank" rel="noopener noreferrer">the FridayTalks website</a>, or talk to any member of the organizing team.</p>
+        </div>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box">
+          <div class="aside-heading">Save the dates</div>
+          <p>The next FridayTalks: <strong>29 Jan</strong> · <strong>26 Feb</strong>. Fridays at 17:00, MvL1 lecture hall.</p>
+        </div>
+      </aside>
+      </div>
+
+      <div class="cards-top-rule" style="margin-top:44px">
+        <div class="kicker">From the archive</div>
+        <h3 class="sub-headline">New on YouTube</h3>
+        <p>The recordings published since Issue&nbsp;01. Hover a card for the abstract, click to watch.</p>
+
+        <div class="cards cards-3">
+          <a class="card talk" href="https://www.youtube.com/watch?v=Jc_sGJ6wKnM" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/ko.jpg" alt="Talk recording: Ting-Wen Ko, Attractor States Emerge in Multi-Turn LLM Conversations" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">What happens when LLMs talk to each other for a long time? Across 7 models and 20 controversial topics, open-ended debates settle into model-specific attractor states, and those attractors pull conversation partners in asymmetrically: Claude Haiku draws other models towards its own traits, such as metacommentary, while models like GPT-4.1 nano are especially malleable.</span>
+            </div>
+            <div class="kicker">23 Oct 2026 · Ting-Wen Ko</div>
+            <h4>Attractor States Emerge in Multi-Turn LLM Conversations</h4>
+            <p>Left to debate, LLMs settle into model-specific patterns, and some pull their partners into theirs.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <a class="card talk" href="https://www.youtube.com/watch?v=T1ZHMslICME" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/panfilov.jpg" alt="Talk recording: Alexander Panfilov, Stolen Thoughts" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">LLM providers hide their models' chain of thought, returning it to the client as encrypted blocks that are passed back with each request. These blocks turn out to be interchangeable across sessions, users and models of the same provider. Injecting a strong model's encrypted trace into a weaker, less safeguarded model makes the weaker one decode it verbatim, without ever jailbreaking the stronger model.</span>
+            </div>
+            <div class="kicker">18 Sep 2026 · Alexander Panfilov</div>
+            <h4>Stolen Thoughts: Stealing Reasoning Traces from Proprietary LLM APIs</h4>
+            <p>Encrypted reasoning traces are interchangeable across models, so a weaker model can be made to decrypt a stronger one's.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <a class="card talk" href="https://www.youtube.com/watch?v=G_0b_9V7Y8c" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/kargi.jpg" alt="Talk recording: Bora Kargi, Conformal Elo Estimation for LLM Evaluation" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">LLM-as-a-judge is cheaper than human annotation, but position bias, self-preference and intransitivity miscalibrate the rankings. Propagating calibrated win probabilities into Bradley–Terry brings LLM-derived ratings within 17.9 Elo of human ones across 55 held-out models on LMArena, and split conformal prediction adds intervals with distribution-free coverage guarantees.</span>
+            </div>
+            <div class="kicker">18 Sep 2026 · Bora Kargi</div>
+            <h4>Conformal Elo Estimation for LLM Evaluation</h4>
+            <p>Calibrated LLM-judge ratings within 18 Elo of human ones, with honest uncertainty bounds.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <a class="card talk" href="https://www.youtube.com/watch?v=0dD5SCJfrBg" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/renusch.jpg" alt="Talk recording: Jonathan Renusch, Learned Bidirectional State-Space Models for Track Fitting at the LHC" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">Classical track fitting at the Large Hadron Collider uses Kalman filters and least-squares fits, reaching a precision of one part in 10⁵. Treating charged-particle trajectory regression as sequence modelling, a bidirectional gated linear recurrent encoder reproduces that full precision, and with a custom kernel runs significantly faster on GPUs than classical software on similarly priced CPU servers.</span>
+            </div>
+            <div class="kicker">18 Sep 2026 · Jonathan Renusch</div>
+            <h4>Learned Bidirectional State-Space Models for High-Precision Track Fitting at the LHC</h4>
+            <p>A recurrent sequence model matches classical track fitting to one part in 10⁵, and runs faster.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <a class="card talk" href="https://www.youtube.com/watch?v=-DuNF6as3AQ" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/eberhard.jpg" alt="Talk recording: Onno Eberhard, Commit to the Bit" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">Reinforcement learning is usually analysed under the Markov assumption, which rarely holds in practice. Committed Q-learning, a variant whose behaviour policy commits to one action until the observed feature changes, provably converges to the optimal reactive policy under a condition strictly weaker than those used in prior work.</span>
+            </div>
+            <div class="kicker">21 Aug 2026 · Onno Eberhard</div>
+            <h4>Commit to the Bit: Reactive Reinforcement Learning Done Right</h4>
+            <p>Q-learning that commits to an action until the observation changes, with convergence guarantees beyond the Markov assumption.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <a class="card talk" href="https://www.youtube.com/watch?v=GzpydkgXgBQ" target="_blank" rel="noopener noreferrer">
+            <div class="ph ph-16-9 talk-thumb">
+              <img src="images/fridaytalks/wolf.jpg" alt="Talk recording: Patrik Wolf, Partition, Prompt, Aggregate" loading="lazy">
+              <span class="talk-play" aria-hidden="true">▶</span>
+              <span class="talk-abstract">Do language models behave like coherent conditional estimators? Binary conditioning trees recursively partition a population into subgroups and reveal a “macro fallacy”: estimates rebuilt from subgroup predictions are often more accurate than direct population-level ones. Label-free self-consistency checks show such violations remain widespread across frontier models.</span>
+            </div>
+            <div class="kicker">24 Jul 2026 · Patrik Wolf</div>
+            <h4>Partition, Prompt, Aggregate: Statistical Self-Consistency in Language Models</h4>
+            <p>Asking an LLM about subgroups and adding up often beats asking about the whole population directly.</p>
+            <span class="arrow-link">→ Watch on YouTube</span>
+          </a>
+
+          <div class="card card-plain talk-list talk-list-wide">
+            <div class="kicker">Also on the programme</div>
+            <h4>Recordings to come</h4>
+            <ul>
+              <li><span>21 Aug</span> Johannes Zenn: On Sequence Probability and Correctness in LLMs</li>
+              <li><span>21 Aug</span> Matevz Matjasec: Causal Inductive Biases for In-Context Learning in Diffusion Language Models</li>
+              <li><span>23 Oct</span> Stephan Eckstein: Optimal Transport Geometries for Neural Network Pruning and Model Aggregation</li>
+              <li><span>23 Oct</span> Sajad Movahedi &amp; Vera Milovanovic: Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers</li>
+              <li><span>27 Nov</span> Amit Peleg: Forget Narrowly, Retain Broadly: Unlearning as an Asymmetric Generalization Problem</li>
+              <li><span>27 Nov</span> Lukas Thede: MedKIT: Evaluating Knowledge Integration and Generalization in Large Language Models</li>
+              <li><span>27 Nov</span> Fanfei Li: LittleLearner: Language Models Under Pedagogically Controlled Knowledge Exposure</li>
+            </ul>
+            <a class="arrow-link" href="https://fridaytalks.github.io/" target="_blank" rel="noopener noreferrer">→ Full programme</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PHOTO OF THE QUARTER ======================= -->
+  <section class="chapter chapter-warm" id="photo">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">06</span>
+        <h2>Photo of the Quarter</h2>
+        <span class="sub">Last issue's winner, and this quarter's vote</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div id="photo-of-the-quarter">
+        <div class="kicker">Chosen by you</div>
+        <h3 class="sub-headline">Last Issue's Winner</h3>
+        <p class="photo-lede">In Issue 01 you voted on six photographs sent in by readers. The winner gets this page: a double rainbow.</p>
+        <figure class="fig fig-wide">
+          <div class="ph ph-4-3">
+            <img src="images/photos/winner-double-rainbow.jpg" alt="A double rainbow arching over a low modern building with a roof garden, trees and hills beyond, in warm evening light" loading="lazy">
+          </div>
+          <figcaption class="figcaption">
+            <span class="fignum">Figure 8 |</span> Double rainbow! The winner of the Issue 01 vote.
+            <span class="credit">Photo: Haiwen Huang</span>
+          </figcaption>
+        </figure>
+        <figure class="fig collage-fig">
+          <div class="collage">
+            <div class="ph ph-1-1"><img src="../issue-1/images/photos/02-punting-neckar.jpg" alt="Punting boats on the Neckar below the old town houses, seen past a balcony flower box" loading="lazy"></div>
+            <div class="ph ph-1-1"><img src="../issue-1/images/photos/03-hirschauer-baggersee.jpg" alt="The sun setting through trees and reeds over the still water of the Hirschauer Baggersee" loading="lazy"></div>
+            <div class="ph ph-1-1"><img src="../issue-1/images/photos/05-cows.jpg" alt="Cows grazing on a bright green hillside meadow beside a blossoming tree" loading="lazy"></div>
+            <div class="ph ph-1-1"><img src="../issue-1/images/photos/04-pink-clouds.jpg" alt="Pink evening clouds above the paved walkway and the observatory dome at Cyber Valley" loading="lazy"></div>
+            <div class="ph ph-1-1"><img src="../issue-1/images/photos/06-benches.jpg" alt="A meadow with stone benches and a gravel path, looking out over wooded hills under tall clouds" loading="lazy"></div>
+          </div>
+          <figcaption class="figcaption">
+            <span class="fignum">Figure 9 |</span> The runners-up: a Tübingen classic, the Hirschauer Baggersee at sunset, cows near Tübingen, pink clouds, and the benches behind the Amazon building.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div id="photo-vote" class="cards-top-rule" data-endpoint="https://script.google.com/macros/s/AKfycbx3pOCQ8B9HKVMfZjcZ4z-p5vGL5t35z1GKLWtSndWdrIhSvMQFYUA0VmP2Bo3iNmIz/exec" data-closes="2027-01-31T23:59:59+01:00">
+        <div class="kicker">Vote</div>
+        <h3 class="sub-headline">Vote for the Next Photo of the Quarter</h3>
+        <p class="photo-lede">Seventeen autumn photographs, sent in by readers, from Tübingen and around (and one from Stuttgart). Pick the one that should take a full page in the next issue; the runners-up go into a collage.</p>
+
+        <p class="vote-how">Press <strong>Vote</strong> under the photo you like best. One vote each, and you can change it until <strong>31 January 2027</strong>. The winner is revealed in the next issue.</p>
+        <p class="vote-status" role="status" aria-live="polite"></p>
+
+        <!-- The vote: each Vote button sends the photo number and a random
+             browser ID to a Google Apps Script web app, which writes them to
+             the editors' spreadsheet (script: _vote/Code.gs, not published).
+             Nothing reaches Google until a reader presses Vote, as the privacy
+             note promises. data-endpoint is the web app's /exec URL;
+             data-closes must match CLOSES in the script.
+             Each photograph keeps its own shape; the two columns are filled
+             in submission order, each photo going to the shorter column, so
+             the stacks end level. Numbering runs down the left column first,
+             so it matches the options in the vote form. -->
+        <div class="photo-gallery">
+          <div class="photo-col">
+            <figure class="photo-candidate" data-photo="1">
+              <div class="ph ph-2-3">
+                <img src="images/photos/neckar-island-1.jpg" alt="People walking under huge plane trees in copper-coloured leaves on the Neckar island" loading="lazy">
+                <span class="ph-badge">Photo 1</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">1. Neckar island autumn views</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 1">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="2">
+              <div class="ph ph-4-3">
+                <img src="images/photos/autumn-castle.jpg" alt="Sunset over the Neckar valley seen from the castle walls, a red-roofed tower and a stone walkway in the foreground" loading="lazy">
+                <span class="ph-badge">Photo 2</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">2. Autumn in Tübingen &lt;3 (castle)</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 2">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="3">
+              <div class="ph ph-3-4">
+                <img src="images/photos/golden-season.jpg" alt="Maple treetops lit gold by low evening sun" loading="lazy">
+                <span class="ph-badge">Photo 3</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">3. Golden season</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 3">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="4">
+              <div class="ph ph-4-3">
+                <img src="images/photos/autumn-view-mpi.jpg" alt="Evening view over Tübingen and the hills beyond, framed by a pine trunk and an oak, the sky fading from blue to orange" loading="lazy">
+                <span class="ph-badge">Photo 4</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">4. Autumn in Tübingen &lt;3 (view near the MPI)</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 4">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="5">
+              <div class="ph ph-1-1">
+                <img src="images/photos/duality-of-fall.jpg" alt="Two photos side by side: golden plane trees under a blue sky on the Neckarinsel on Sunday 8 November, and the MvL6 building in grey fog on Monday 9 November" loading="lazy">
+                <span class="ph-badge">Photo 5</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">5. The duality of fall in 24 hours</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 5">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="6">
+              <div class="ph ph-2-3">
+                <img src="images/photos/neckar-island-3.jpg" alt="A family walking hand in hand down the plane-tree avenue on the Neckar island, the path covered in leaves" loading="lazy">
+                <span class="ph-badge">Photo 6</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">6. Neckar island autumn views</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 6">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="7">
+              <div class="ph ph-3-4">
+                <img src="images/photos/life-shines-through.jpg" alt="A tall apartment block at night in thick fog, its lit windows glowing in different colours" loading="lazy">
+                <span class="ph-badge">Photo 7</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">7. Life shines through</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 7">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="8">
+              <div class="ph ph-2-3">
+                <img src="images/photos/neckar-island-4.jpg" alt="The yellow turreted house again, framed by copper leaves, seen from the Neckar island" loading="lazy">
+                <span class="ph-badge">Photo 8</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">8. Neckar island autumn views</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 8">Vote</button>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="photo-col">
+            <figure class="photo-candidate" data-photo="9">
+              <div class="ph ph-3-4">
+                <img src="images/photos/autumn-schoenbuch.jpg" alt="A gravel forest path under yellowing beech trees, leaves scattered across it" loading="lazy">
+                <span class="ph-badge">Photo 9</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">9. Autumn in Tübingen &lt;3 (Schönbuch)</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 9">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="10">
+              <div class="ph ph-4-3">
+                <img src="images/photos/purple-mushroom.jpg" alt="A purple mushroom pushing up through brown beech leaves" loading="lazy">
+                <span class="ph-badge">Photo 10</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">10. Purple mushroom ✨</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 10">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="11">
+              <div class="ph ph-3-4">
+                <img src="images/photos/neckar-island-2.jpg" alt="A yellow house with a slate-roofed turret behind weeping willows, seen across fallen leaves from the Neckar island" loading="lazy">
+                <span class="ph-badge">Photo 11</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">11. Neckar island autumn views</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 11">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="12">
+              <div class="ph ph-4-3">
+                <img src="images/photos/mut-statt-wut.jpg" alt="A Lego model of a demonstration carried at a rally in Stuttgart: minifigures with hand-written placards such as “Menschenrechte statt rechte Menschen” and a banner reading “Mut statt Wut”" loading="lazy">
+                <span class="ph-badge">Photo 12</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">12. Mut statt Wut demonstration in Stuttgart</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 12">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="13">
+              <div class="ph ph-3-4">
+                <img src="images/photos/morning-fog.jpg" alt="Sun rays breaking through morning fog and trees under a blue sky" loading="lazy">
+                <span class="ph-badge">Photo 13</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">13. Sun is waiting beyond the morning fog</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 13">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="14">
+              <div class="ph ph-4-3">
+                <img src="images/photos/colors-of-the-night.jpg" alt="A park at night in fog, lit by white and orange street lamps" loading="lazy">
+                <span class="ph-badge">Photo 14</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">14. Different colors of the night</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 14">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="15">
+              <div class="ph ph-3-4">
+                <img src="images/photos/autumn-cemetery.jpg" alt="Low sun through tall trees in a cemetery, long shadows across fallen leaves and gravestones" loading="lazy">
+                <span class="ph-badge">Photo 15</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">15. Autumn in Tübingen &lt;3 (cemetery)</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 15">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="16">
+              <div class="ph ph-4-3">
+                <img src="images/photos/pumpkins.jpg" alt="Two lit jack-o’-lanterns, one carved with a bat and a cat, the other with a rocket among stars" loading="lazy">
+                <span class="ph-badge">Photo 16</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">16. Creatures of the night, carved from pumpkin 🎃</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 16">Vote</button>
+              </figcaption>
+            </figure>
+            <figure class="photo-candidate" data-photo="17">
+              <div class="ph ph-3-4">
+                <img src="images/photos/autumn-alte-aula.jpg" alt="A plane tree arching over an old stone wall and a row of benches, half-timbered houses behind, leaves on the ground" loading="lazy">
+                <span class="ph-badge">Photo 17</span>
+              </div>
+              <figcaption class="photo-meta">
+                <span class="poll-label">17. Autumn in Tübingen &lt;3 (Alte Aula)</span>
+                <button class="vote-btn" type="button" aria-pressed="false" aria-label="Vote for photo 17">Vote</button>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <p class="vote-status vote-status-after" aria-hidden="true"></p>
+
+        <p class="poll-note">Want to argue for one of them, or send your own for next issue? <strong data-todo="slack-channel-url">#tappas</strong> on Slack, or by mail. The argument is half the fun.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================ FUN ============================ -->
+  <section class="chapter" id="fun">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">07</span>
+        <h2>Fun</h2>
+        <span class="sub">The quarter ahead, and a few German words to carry</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div class="split split-wide">
+        <!-- ---------------- what's on ---------------- -->
+        <div>
+          <div class="kicker">Calendar</div>
+          <h3 class="sub-headline">What's On — The Quarter Ahead</h3>
+          <p>Chocolate, Glühwein, a cult film, two Fridays of talks and one survey deadline. Filter by kind, then add any of them to your own calendar.</p>
+
+          <div class="cal" id="calendar">
+            <div class="cal-filters" role="group" aria-label="Filter events by kind">
+              <button class="cal-chip is-on" type="button" data-filter="all" aria-pressed="true">All</button>
+              <button class="cal-chip" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+              <button class="cal-chip" type="button" data-filter="social" aria-pressed="false">Social</button>
+              <button class="cal-chip" type="button" data-filter="food" aria-pressed="false">Food &amp; craft</button>
+            </div>
+
+            <ul class="cal-list">
+
+              <li class="cal-item" data-kind="food social" data-allday="true"
+                  data-start="2026-12-01" data-end="2026-12-07"
+                  data-title="chocolART" data-where="Tübingen old town">
+                <span class="cal-date"><span class="cal-day">1–6</span><span class="cal-mon">Dec</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Food · Social</span>
+                  <a class="cal-title" href="https://www.krone-tuebingen.de/de/urlaub-in-tuebingen/schokoladenfestival-chocolart" target="_blank" rel="noopener noreferrer">chocolART</a>
+                  <span class="cal-meta">Tübingen old town</span>
+                  <span class="cal-desc">Chocolate festival and market. Ever wanted to buy a car made of chocolate? Then you need to go. Hot melted chocolate everywhere and an amazing range of sweets, at rather high prices.</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+
+              <li class="cal-item" data-kind="social"
+                  data-start="2026-12-11T19:00" data-end="2026-12-11T21:00"
+                  data-title="Feuerzangenbowle screening" data-where="Haagtorplatz, Tübingen">
+                <span class="cal-date"><span class="cal-day">11</span><span class="cal-mon">Dec</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Social</span>
+                  <span class="cal-title">Feuerzangenbowle</span>
+                  <span class="cal-meta">19:00 · Haagtorplatz</span>
+                  <span class="cal-desc">Open-air screening of the 1944 German cult film, part of the Christmas market. Pretty much everybody knows it. Be prepared for the audience to randomly do things, and you might find out „Wat is en Dampfmaschin?“</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+
+              <li class="cal-item" data-kind="food social" data-allday="true"
+                  data-start="2026-12-11" data-end="2026-12-14"
+                  data-title="Tübingen Christmas market" data-where="Tübingen old town">
+                <span class="cal-date"><span class="cal-day">11–13</span><span class="cal-mon">Dec</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Food · Social</span>
+                  <a class="cal-title" href="https://www.tuemarkt.de/tuebinger-weihnachtsmarkt/" target="_blank" rel="noopener noreferrer">Tübingen Christmas market</a>
+                  <span class="cal-meta">Tübingen old town</span>
+                  <span class="cal-desc">Run mainly by clubs and volunteers, so your Glühwein, Punsch, Rote or Schupfnudeln with sauerkraut supports them. Other markets may look prettier; this one has character.</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+
+              <li class="cal-item" data-kind="academic" data-allday="true"
+                  data-start="2026-12-18" data-end="2026-12-19"
+                  data-title="Last day: German-wide postdoc survey" data-where="Online">
+                <span class="cal-date"><span class="cal-day">18</span><span class="cal-mon">Dec</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Academic · Deadline</span>
+                  <a class="cal-title" href="https://germanpostdoc.net/the-first-german-wide-postdoc-survey/" target="_blank" rel="noopener noreferrer">German-wide postdoc survey closes</a>
+                  <span class="cal-meta">Online · about 30 minutes</span>
+                  <span class="cal-desc">The German Postdoc Network's first survey of postdocs across Germany. Details in By the Numbers.</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+
+              <li class="cal-item" data-kind="academic"
+                  data-start="2027-01-29T17:00" data-end="2027-01-29T19:00"
+                  data-title="FridayTalks" data-where="Lecture hall, Maria-von-Linden-Strasse 1, Tübingen">
+                <span class="cal-date"><span class="cal-day">29</span><span class="cal-mon">Jan</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Academic</span>
+                  <a class="cal-title" href="https://fridaytalks.github.io/" target="_blank" rel="noopener noreferrer">FridayTalks</a>
+                  <span class="cal-meta">17:00 · MvL1 lecture hall</span>
+                  <span class="cal-desc">The first FridayTalks of 2027.</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+
+              <li class="cal-item" data-kind="academic"
+                  data-start="2027-02-26T17:00" data-end="2027-02-26T19:00"
+                  data-title="FridayTalks" data-where="Lecture hall, Maria-von-Linden-Strasse 1, Tübingen">
+                <span class="cal-date"><span class="cal-day">26</span><span class="cal-mon">Feb</span></span>
+                <span class="cal-body">
+                  <span class="cal-kind">Academic</span>
+                  <a class="cal-title" href="https://fridaytalks.github.io/" target="_blank" rel="noopener noreferrer">FridayTalks</a>
+                  <span class="cal-meta">17:00 · MvL1 lecture hall</span>
+                  <span class="cal-desc">Talks by Tübingen AI researchers, followed by food and drinks.</span>
+                </span>
+                <button class="cal-add" type="button">Add</button>
+              </li>
+            </ul>
+
+            <p class="cal-foot">
+              <span id="cal-count" aria-live="polite">7 events</span>
+              <button class="cal-all" type="button" id="cal-all">Download all as .ics</button>
+            </p>
+          </div>
+          <p class="cal-deadline"><strong>Deadline watch:</strong> ICML, end of January, online. Why go? “Puh… don't know. I guess if you want to go to a conference with many, many people.”</p>
+          <p class="cal-credit">Compiled by Rabanus, with the FridayTalks dates and the postdoc survey deadline added. More at <a href="https://www.tuebingen.de/veranstaltungen#/" target="_blank" rel="noopener noreferrer">tuebingen.de/veranstaltungen</a>.</p>
+        </div>
+
+        <!-- ---------------- german words ---------------- -->
+        <div>
+          <div class="kicker">Language</div>
+          <h3 class="sub-headline">Word &amp; Idiom of the Quarter</h3>
+          <p>Four to carry into winter: three idioms and one very useful word. Tap a card to turn it over.</p>
+
+          <div class="flashcards">
+            <button class="flash flash-xl" type="button" aria-pressed="false">
+              <span class="flash-inner">
+                <span class="flash-face flash-front">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-term">„Es gibt Lerchen und Eulen.“</span>
+                  <span class="flash-hint">Tap to reveal</span>
+                </span>
+                <span class="flash-face flash-back">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-def">“There are larks and owls.” Some people start work at 8 am, and some start the day at 2 pm. Birdwatchers know.</span>
+                  <span class="flash-note">Careful: <em>Lerche</em> is the bird (lark), but <em>Lärche</em> is the tree (larch). Trees are always awake, so look not only at when you start but also at when you leave. We may not be made to be birds, but we are certainly not made to be trees. Don't make yourself larcher than you are.</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="flash flash-tall" type="button" aria-pressed="false">
+              <span class="flash-inner">
+                <span class="flash-face flash-front">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-term">„Hochmut kommt vor dem Fall.“</span>
+                  <span class="flash-hint">Tap to reveal</span>
+                </span>
+                <span class="flash-face flash-back">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-def">“Arrogance comes before the fall.” It means what it says, with a pun: <em>hoch</em> is high, and <em>Fall</em> is a fall.</span>
+                  <span class="flash-note">Always good to remind yourself and others to stay humble, especially nowadays. It is fall, after all.</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="flash flash-tall" type="button" aria-pressed="false">
+              <span class="flash-inner">
+                <span class="flash-face flash-front">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-term">„Hier steppt der Bär, hier boxt der Papst.“</span>
+                  <span class="flash-hint">Tap to reveal</span>
+                </span>
+                <span class="flash-face flash-back">
+                  <span class="flash-tag">Idiom</span>
+                  <span class="flash-def">“This is where the bear dances; this is where the pope boxes.”</span>
+                  <span class="flash-note">Christmas parties can go pretty rogue. This is the idiom for when you arrive late and the party has already gone off the rails, in a good way.</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="flash flash-xl" type="button" aria-pressed="false">
+              <span class="flash-inner">
+                <span class="flash-face flash-front">
+                  <span class="flash-tag">Word</span>
+                  <span class="flash-term">egal</span>
+                  <span class="flash-hint">Tap to reveal</span>
+                </span>
+                <span class="flash-face flash-back">
+                  <span class="flash-tag">Word</span>
+                  <span class="flash-def">“Doesn't matter”, “whatever”, “never mind.” Indifference without rudeness, and a word English is missing.</span>
+                  <span class="flash-use">„Möchtest du lieber x oder y?“ – „Mir egal.“ · „Was hast du damit gemeint?!“ – „Ach, egal, wir können ja …“</span>
+                  <span class="flash-note">One word to opt out of a brewing argument.</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ LIFE ============================ -->
+  <section class="chapter" id="life">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">08</span>
+        <h2>Life</h2>
+        <span class="sub">Around the AI Center, and beyond the desk</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div id="markets-article">
+        <div class="kicker">Life · Christmas markets</div>
+        <h3 class="feature-headline">Christmas Markets: Where They Are, and How They Are</h3>
+        <p class="standfirst">Four markets within easy reach of the campus, from the region's medieval favourite to a one-weekend wonder in the old town. Where to go, what to expect, and when to stay away.</p>
+        <div class="byline">By Fynn Neurath · Dates for 2026</div>
+
+        <div class="markets" id="markets">
+          <article class="market" data-start="2026-11-26" data-end="2026-12-22">
+            <div class="market-top">
+              <span class="market-when">26 Nov – 22 Dec</span>
+              <span class="market-status" aria-live="polite"></span>
+            </div>
+            <h4 class="market-name">Reutlingen Weihnachtsmarkt</h4>
+            <p>I have never visited this one myself: as a good Tübingen citizen, I categorically avoided Reutlingen whenever possible. The market also has a new main organiser this year, so some things will probably be different from last year. Might be worth checking out!</p>
+            <p class="market-link">No website found yet</p>
+          </article>
+
+          <article class="market" data-start="2026-11-24" data-end="2026-12-22">
+            <div class="market-top">
+              <span class="market-when">24 Nov – 22 Dec</span>
+              <span class="market-status" aria-live="polite"></span>
+            </div>
+            <h4 class="market-name">Esslingen Weihnachtsmarkt</h4>
+            <p>For many people in this region, this is the go-to Christmas market, and for good reason. It's pretty big, has a medieval-themed section and offers some events. If you feel like it, bring your swimwear for some public hot-tub bathing (you need to book that). Being the go-to choice also means it's <strong>crowded</strong>, especially on weekend evenings, so be prepared.</p>
+            <p class="market-link"><a class="arrow-link" href="https://www.esslingen-info.com/en/events/esslingen-christmas-medievalmarket" target="_blank" rel="noopener noreferrer">→ esslingen-info.com</a></p>
+          </article>
+
+          <article class="market" data-start="2026-12-11" data-end="2026-12-13">
+            <div class="market-top">
+              <span class="market-when">11 – 13 Dec</span>
+              <span class="market-status" aria-live="polite"></span>
+            </div>
+            <h4 class="market-name">Tübingen Weihnachtsmarkt</h4>
+            <p>More of a one-weekend wonder. It's not as big as the market in Esslingen or the chocolART, and if you look the wrong way for a moment, you could miss it. But it has some cute booths, many of them run by local businesses, and some offer vegan Bratwurst.</p>
+            <p class="market-link"><a class="arrow-link" href="https://www.tuemarkt.de/tuebinger-weihnachtsmarkt/" target="_blank" rel="noopener noreferrer">→ tuemarkt.de</a></p>
+          </article>
+
+          <article class="market" data-start="2026-12-01" data-end="2026-12-06">
+            <div class="market-top">
+              <span class="market-when">1 – 6 Dec</span>
+              <span class="market-status" aria-live="polite"></span>
+            </div>
+            <h4 class="market-name">Tübingen chocolART</h4>
+            <p>Tübingen's main Christmas event, and all about chocolate: every kind of chocolate and chocolate product, chocolate liqueur to get drunk on, chocolate art to buy. What's true for Esslingen is doubly true here: it's famous, so it's packed. If you'd like to experience the hypothetical emotions of a water molecule in a clogged garden hose, a Saturday evening at the chocolART will get you pretty close. If you can manage to go earlier in the week, it's okay…</p>
+            <p class="market-link"><a class="arrow-link" href="https://www.krone-tuebingen.de/de/urlaub-in-tuebingen/schokoladenfestival-chocolart" target="_blank" rel="noopener noreferrer">→ krone-tuebingen.de</a></p>
+          </article>
+        </div>
+        <p class="markets-note">The labels above update with today's date.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CULTURE ============================ -->
+  <section class="chapter chapter-warm" id="culture">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">09</span>
+        <h2>Culture</h2>
+        <span class="sub">How things work around here</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <article id="vereine">
+      <div class="kicker">Culture · Vereinsleben</div>
+      <h3 class="feature-headline">Vereinsleben — “Club” Culture in Germany</h3>
+      <p class="standfirst">Of all the stereotypes about Germans, “Germans are members of a club” may be the most accurate. Why a Verein is one of the best ways into life in Tübingen, and where to start.</p>
+      <div class="byline">By Rabanus Derr · <span class="read-time" data-for="vereine"></span></div>
+
+      <div class="grid">
+      <div class="feature-body">
+        <p>When you arrive new to Germany, you might already know such stereotypes as “Germans are emotionally cold” or “Germans are punctual”. Surprisingly, however, there is a stereotype which is probably a lot more accurate than those: “Germans are members of a club”.</p>
+        <p><em>Vereine</em>, German for “clubs”, are a central cornerstone of social life. There are Vereine for sports, music, gaming, animal breeding, cars, history, social support, mountaineering, you name it. In fact, so-called <em>eingetragene Vereine</em> (registered clubs) are legal entities comparable to companies. According to Wikipedia, there were about 600,000 Vereine in Germany in 2022. Are you already a member of one?</p>
+        <p>If you would like to get in touch with people inside and outside the Tübingen AI bubble, or with more local people, or you would just like to do some sport together, then look for a matching Verein! Vereine are a great opportunity to meet new people and to feel more at home in Tübingen.</p>
+        <p>Becoming a member of a Verein is usually rather cheap. Most often you pay a yearly fee. Still, you get to use gyms, instruments and trainers. How does that work? Through voluntary work. Vereine live because being a member is a relationship of giving and taking. For instance, you take volleyball training, and you give cake on a match day. That is a double plus: enjoy playing volleyball together, and enjoy eating cake ;)</p>
+        <p>To make the first step easier, we have a short (non-exhaustive) list of different clubs for you below! Take the first step: check out when they meet and what they do, get in touch and try it out. Checking out a club meeting usually costs nothing except working up the courage.</p>
+      </div>
+      <aside class="article-rail">
+        <div class="aside-box">
+          <div class="aside-heading">Three words to know</div>
+          <dl class="brief">
+            <dt>Verein</dt><dd>A club or association. Plural: Vereine.</dd>
+            <dt>e.V.</dt><dd><em>eingetragener Verein</em>, a registered club: a legal entity comparable to a company.</dd>
+            <dt>Vereinsleben</dt><dd>Club life, and the social life that happens around it.</dd>
+          </dl>
+        </div>
+        <blockquote class="rail-quote">“Checking out a club meeting usually costs nothing except working up the courage.”</blockquote>
+      </aside>
+      </div>
+
+      <h4 class="qa-part clubs-head">Where to start</h4>
+      <div class="clubs">
+        <div class="club">
+          <h4 class="club-name">Sports clubs</h4>
+          <p>Tübingen has three major sports clubs: <a href="https://tsg-tuebingen.de/" target="_blank" rel="noopener noreferrer">TSG Tübingen</a>, <a href="https://sv03-tuebingen.de/" target="_blank" rel="noopener noreferrer">SV 03 Tübingen</a> and <a href="http://www.ssc-tuebingen.de/" target="_blank" rel="noopener noreferrer">SSC Tübingen</a>. They offer sports like basketball, floorball, lacrosse, American football, tennis, Ultimate Frisbee, dancing, cheerleading, volleyball and, of course, football.</p>
+          <p>But there are a lot more than those three: <a href="https://www.sfs-tuebingen.de/vereine/liste-der-vereine/" target="_blank" rel="noopener noreferrer">sfs-tuebingen.de</a> has a more detailed list of sports clubs. Almost every part of town has its own sports club, e.g. Lustnau, Pfrondorf, Derendingen and Hagelloch. So you will find something close to where you live!</p>
+        </div>
+        <div class="club">
+          <h4 class="club-name">Mountaineering</h4>
+          <p>The intersection between computer scientists and bouldering people is extremely non-empty :D Hence, many of you might already know the DAV (German Alpine Club). This club is more than the B12 bouldering gym: it offers courses in mountaineering, skiing and climbing, for almost all levels.</p>
+        </div>
+        <div class="club">
+          <h4 class="club-name">Music</h4>
+          <p>You play an instrument, but without a band or an orchestra your trombone doesn't sound as nice? There are orchestras, choirs, bands… e.g. the Freie Sinfonie Tübingen orchestra or the KHG choir. Surely there are more (see the list below).</p>
+        </div>
+        <div class="club">
+          <h4 class="club-name">Other clubs of interest</h4>
+          <p><a href="https://egt.community/" target="_blank" rel="noopener noreferrer">Elysium Gaming</a> is the first gaming club in the region. The <a href="https://cttue.de/doku.php?id=start" target="_blank" rel="noopener noreferrer">Chaostreff Tübingen e.V.</a> organises the <a href="https://events.ccc.de/en/2026/04/01/tage-der-digitalen-freiheit-5/" target="_blank" rel="noopener noreferrer">Digital Freedom Days</a> as part of the larger <a href="https://www.ccc.de/en" target="_blank" rel="noopener noreferrer">Chaos Computer Club</a>, which is “Europe's largest association of hackers”. And of course there is also a punting club: the <a href="https://www.stocherkahnverein.de/" target="_blank" rel="noopener noreferrer">Stocherkahnverein Tübingen e.V.</a></p>
+        </div>
+      </div>
+      <p class="clubs-more">For a longer list of Vereine in Tübingen: <a href="https://www.tuebingen.de/vereine/" target="_blank" rel="noopener noreferrer">tuebingen.de/vereine</a> (in German).</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================ FEEDBACK ============================ -->
+  <section class="feedback" id="feedback">
+    <div class="col">
+      <div class="feedback-head">
+        <div class="kicker">Feedback</div>
+        <h2>Tell Us What You Think</h2>
+        <p>Three questions, two minutes. Keep it? What&#8217;s missing? Do you want to help make issue&nbsp;#3? Answers go to the editors, and they decide what this magazine becomes.</p>
+      </div>
+
+      <!-- Linked, not embedded. An <iframe> to docs.google.com would fetch
+           Google on page load and hand them every reader's IP address whether
+           or not anyone fills the form in — which would need a consent banner
+           and would break the promise in the privacy note below. A link sends
+           nothing until the reader clicks it. -->
+      <!-- TODO editors: this is still the Issue 01 form. Swap in a new one if the questions change. -->
+      <p class="poll-cta">
+        <a class="btn-vote" href="https://forms.gle/Dbrpzuc36oMZo1xR7" target="_blank" rel="noopener noreferrer">Open the feedback form &rarr;</a>
+        <span class="poll-cta-note">Opens a Google Form in a new tab. Anonymous; no sign-in needed.</span>
+      </p>
+
+      <ul class="feedback-ways">
+        <li>
+          <span class="feedback-way-label">By mail</span>
+          <a class="feedback-way-link" href="mailto:tappa.tue@gmail.com?subject=TAPPAS%20%E2%80%94%20feedback%20on%20Issue%2002">tappa.tue@gmail.com</a>
+          <span class="feedback-way-note">If you would rather not use a form. Three lines is plenty.</span>
+        </li>
+        <li>
+          <span class="feedback-way-label">On Slack</span>
+          <span class="feedback-way-link" data-todo="slack-channel-url">#tappas</span>
+          <span class="feedback-way-note">Where the editors already are, and where the argument about the Christmas markets is happening.</span>
+        </li>
+      </ul>
+
+      <p class="form-note">The form is a link, not an embed: nothing of yours reaches Google unless you follow it, and then under Google&#8217;s own terms. The page does count readers — see the privacy note below for what that does and does not record.</p>
+    </div>
+  </section>
+
+  <!-- ============================ CREDITS ============================ -->
+  <section class="chapter chapter-warm" id="credits">
+    <div class="col">
+      <div class="chapter-head">
+        <span class="n">10</span>
+        <h2>Masthead &amp; Credits</h2>
+        <span class="sub">Who made Issue 02</span>
+      </div>
+      <div class="accent-rule"></div>
+
+      <div class="cards cards-3">
+        <div class="card card-plain">
+          <div class="kicker">Editorial</div>
+          <h4>Editors &amp; writers</h4>
+          <p>Edited by <strong>Haiwen Huang</strong> &amp; <strong>Mina Remeli</strong>. Parenthood survey by <strong>Haiwen Huang</strong> &amp; <strong>Mina Remeli</strong>. KE:SAI interview by <strong>Haiwen Huang</strong>. Parents in AI interviews by <strong>Mina Remeli</strong>. Christmas markets by <strong>Fynn Neurath</strong>. Word &amp; idiom by <strong>Fynn Neurath</strong>. What's On compiled by <strong>Rabanus Derr</strong>. Vereinsleben by <strong>Rabanus Derr</strong>. FridayTalks by the FridayTalks team.</p>
+        </div>
+        <div class="card card-plain">
+          <div class="kicker">Design</div>
+          <h4>Design &amp; illustration</h4>
+          <p>Visual identity, cover and layout by <strong>Beste Aydemir</strong> and the TAPPA design team.</p>
+        </div>
+        <div class="card card-plain">
+          <div class="kicker">Thanks</div>
+          <h4>Thank you</h4>
+          <p>To <strong>Andreas Geiger</strong>, <strong>Kashyap Chitta</strong> and <strong>Bernhard Jaeger</strong> for the KE:SAI interviews, to the parents who talked to us, to everyone who answered the parenthood survey, and to everyone who sent photos, ideas and votes.</p>
+        </div>
+      </div>
+
+      <!-- TODO editors: a "Coming up in Issue 03" box, once the plan is set. -->
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ============================ IMPRESSUM ============================ -->
+<section class="legal" id="impressum">
+  <div class="col">
+    <div class="legal-head">
+      <h2>Legal Notice &amp; Privacy</h2>
+      <span class="legal-sub">Information pursuant to § 5 of the German Digital Services Act (DDG)</span>
+    </div>
+
+    <div class="legal-grid">
+      <!-- ---------------- Legal Notice ---------------- -->
+      <div class="legal-col">
+        <h3>Legal Notice</h3>
+
+        <dl class="legal-dl">
+          <dt>Website operator</dt>
+          <dd>
+            <strong>TAPPA — T&#252;bingen AI PhD and Postdoc Assembly</strong><br>
+            TAPPA is a grassroots initiative bringing together PhD students and postdocs conducting
+            research in artificial intelligence in T&#252;bingen. This website is operated on behalf
+            of TAPPA by its responsible representatives.
+          </dd>
+
+          <dt>Contact</dt>
+          <dd>
+            For questions regarding TAPPA or this website, please use the contact options provided on our
+            <a href="https://tappa-org.github.io/contact/">Get in touch</a> page.<br>
+            E-Mail: <a href="mailto:tappa.tue@gmail.com">tappa.tue@gmail.com</a>
+          </dd>
+
+          <dt>Responsible persons</dt>
+          <dd>
+            TAPPA<br>
+            Rabanus Derr<br>
+            Maria-von-Linden-Strasse 1<br>
+            72076 T&#252;bingen, Germany<br>
+            <span class="legal-fine">For matters concerning the content of this website, please contact
+            the TAPPA team via the contact details provided on the website.</span>
+          </dd>
+        </dl>
+
+        <h4>Content of this website</h4>
+        <p>We make every effort to ensure that the information provided on this website is accurate and up to date. However, we cannot guarantee the completeness, accuracy, or timeliness of the information.</p>
+        <p>TAPPA is a voluntary grassroots initiative. Information about events, meetings, projects, and other activities is provided for general informational purposes and may be subject to change.</p>
+
+        <h4>External links</h4>
+        <p>This website contains links to external websites operated by third parties. We carefully select the links we provide, but we have no control over the content of external websites.</p>
+        <p>We therefore assume no responsibility or liability for the content of linked third-party websites. The respective operators are solely responsible for their content. If we become aware of any legal violations on linked websites, we will review the relevant link and take appropriate action where necessary.</p>
+
+        <h4>Copyright</h4>
+        <p>Unless otherwise stated, the content and materials published on this website are subject to applicable copyright law. The reproduction, editing, distribution, or other use of content beyond the limits permitted by copyright law requires the prior consent of the respective rights holder.</p>
+        <p>Where content on this website has been created by third parties, the rights of those third parties remain unaffected. Articles and images belong to their respective authors, who are named with each piece. The typefaces Spectral and Inter are licensed under the SIL Open Font License 1.1.</p>
+
+        <h4>Contact regarding this Legal Notice</h4>
+        <p>If you have questions about this Legal Notice or believe that content on this website violates applicable law, please contact us through the contact details provided on this website.</p>
+
+        <p class="legal-fine">Last updated: September 2026</p>
+      </div>
+
+      <!-- ---------------- Privacy ---------------- -->
+      <div class="legal-col">
+        <h3>Privacy Policy</h3>
+
+        <h4>Privacy and data protection</h4>
+        <p>We take the protection of personal data seriously. Personal data is processed only where this is permitted under applicable data protection law, in particular the General Data Protection Regulation (GDPR) and applicable German data protection legislation.</p>
+        <p>Where processing is based on your consent, you may withdraw that consent at any time. Withdrawal of consent does not affect the lawfulness of processing carried out before the withdrawal.</p>
+
+        <p class="legal-lede">In short: this page sets no cookies and collects no personal data about you. It stores something on your device only if you vote for the Photo of the Quarter. It counts readers, in a way that cannot identify one.</p>
+
+        <h4>Visitor statistics</h4>
+        <p>To find out roughly how many people read an issue, this page uses <a href="https://www.goatcounter.com/" target="_blank" rel="noopener noreferrer">GoatCounter</a>, an open-source analytics tool. It sets no cookies and writes nothing to your device, so no consent banner is required under § 25 TDDDG. It stores no IP address: a visit is identified by a hash of IP address, browser string and a salt that is discarded every 24 hours, which cannot be traced back to you or used to follow you across sites. Only aggregate counts are kept — page views, referrer, browser, country. The legal basis is our legitimate interest in knowing whether the magazine is read, Art. 6(1)(f) GDPR. You can object at any time using the contact address above, or by switching on &#8220;Do Not Track&#8221; in your browser, which GoatCounter honours.</p>
+
+        <h4>Photo of the Quarter vote</h4>
+        <p>Nothing is sent when you look at the photos. When you press Vote, your browser sends the photo number and a random ID, made up by your browser, to a Google Apps Script web app run by the editors. It writes them, with the time, to a spreadsheet only the editors can open. No name, e-mail or IP address is recorded there; Google, which runs the script, receives your IP address with the request under its own terms. The random ID and your choice are also kept in your browser&#8217;s local storage, so that a second vote replaces the first and the page can show which photo you picked. Clearing this site&#8217;s data in your browser removes them. The editors delete the votes once the winner is announced. The legal basis is Art. 6(1)(f) GDPR, our legitimate interest in running the vote you take part in, and § 25(2) No. 2 TDDDG for the local storage, which the vote you asked for needs.</p>
+
+        <h4>No tracking, nothing embedded</h4>
+        <p>No advertising networks are used and nothing follows you between sites. No third-party content is embedded — no maps, no forms, no video players, no fonts from someone else&#8217;s server. The one video is a file on this site. The feedback form is a link, not an embed: nothing is sent to Google unless you follow it. Talk thumbnails are served from this site, and YouTube is only contacted if you click through to a video.</p>
+
+        <h4>Fonts</h4>
+        <p>Spectral and Inter are served from this server rather than from a Google CDN, so loading the page transmits no IP address to any third party.</p>
+
+        <h4>Hosting</h4>
+        <p>The site is hosted on GitHub Pages (GitHub, Inc.). When the page is retrieved, technically necessary server logs (including the IP address) are processed there. The legal basis is Art. 6(1)(f) GDPR.</p>
+
+        <h4>Your rights</h4>
+        <p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to lodge a complaint with a supervisory authority. Please use the contact address given above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <div class="col colophon-inner">
+    <p>TAPPA Quarterly is written and edited by the Tübingen AI PhD &amp; postdoc community.</p>
+    <p><a href="#impressum">Legal Notice &amp; Privacy</a> · © 2026 TAPPA · House Style v0.1</p>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Close">&times;</button>
+  <div class="lightbox-stage" id="lightbox-stage"></div>
+  <p class="lightbox-caption" id="lightbox-caption"></p>
+</dialog>
+
+<script src="app.js"></script>
+<script src="hanging-lights.js"></script>
+<script src="chapter-illustrations.js"></script>
+
+</body>
+</html>

@@ -5,7 +5,12 @@
 #
 # `url` is where the issue itself lives. Keep the trailing slash.
 
+- title: "Issue 2"
+  date: "December 2026"
+  cover: /magazine/issue-2/cover.jpg
+  url: /magazine/issue-2/
+
 - title: "Issue 1"
-  date: "Summer 2026"
+  date: "September 2026"
   cover: /magazine/issue-1/cover.jpg
   url: /magazine/issue-1/
