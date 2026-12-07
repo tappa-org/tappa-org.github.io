@@ -3476,6 +3476,7 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 .pie-legend li.is-hot { background: rgba(163, 186, 157, 0.26); color: var(--ink); }
 .pie-legend li:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .pie-legend i { width: 11px; height: 11px; flex: 0 0 auto; transition: transform 0.2s ease; }
+.pie-legend .dot { width: 11px; }
 .pie-legend li.is-hot i { transform: scale(1.3); }
 .pie-legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {
@@ -3489,10 +3490,9 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   .pie-block-wide .pie-legend { grid-template-columns: max-content; }
 }
 
-.stats-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stats-single { grid-template-columns: 1fr; }
 .minicharts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 820px) {
-  .stats-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .minicharts-2 { grid-template-columns: 1fr; }
 }
 
@@ -3506,8 +3506,6 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
 
 /* figure 3: postponing, women beside men, as shares of each group */
 .chart-labelled .chart-key.chart-key-keep { display: flex; }
-.chart-key .col-w-key { background: #274F38; }
-.chart-key .col-m-key { background: #A3BA9D; }
 .colchart { margin-top: 10px; }
 .colplot,
 .colaxis {
@@ -3534,8 +3532,6 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   height: var(--h);
   transition: height 0.85s cubic-bezier(.2,.7,.3,1);
 }
-.col-bar.col-w { background: #274F38; }
-.col-bar.col-m { background: #A3BA9D; }
 .js .chart:not(.is-in) .col-bar { height: 0; }
 .col-v {
   position: absolute;
@@ -3839,12 +3835,6 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   color: var(--muted);
 }
 .market .market-link a { color: var(--accent); }
-.markets-note {
-  font-family: var(--sans);
-  font-size: 11.5px;
-  color: var(--muted);
-  margin: 14px 0 0;
-}
 @media (max-width: 720px) {
   .markets { grid-template-columns: 1fr; }
 }
@@ -3981,4 +3971,32 @@ a.feedback-way-link:hover { color: var(--accent-deep); }
   font-style: normal;
   color: var(--ink);
   box-shadow: inset 0 -0.42em 0 rgba(163, 186, 157, 0.34);
+}
+
+
+.respondent-chart { font: 14px/1.45 var(--sans); }
+.dot-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; color: var(--muted); }
+.dot-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: block; box-sizing: border-box; aspect-ratio: 1; border: 1px solid #aaa59d; border-radius: 50%; }
+.dot-legend .dot { width: 12px; }
+.dot.solid { background: #50473e; border-color: #50473e; }
+.dot.striped { background: repeating-linear-gradient(45deg, #50473e 0 1.8px, #f8f6f1 1.8px 3.8px); border-color: #50473e; }
+.respondent-chart table { width: 100%; border-collapse: collapse; }
+.respondent-chart :is(td, th) { padding: 5px 8px; border: 0; text-align: left; }
+.respondent-chart thead th { border-bottom: 1px solid var(--rule); font-size: .9em; }
+.respondent-chart tbody th { width: 30%; font-weight: 400; }
+.respondent-chart tr > :first-child { padding-left: 0; }
+.respondent-chart tr > :last-child { padding-right: 0; text-align: right; font-weight: 700; }
+.dot-group { display: grid; grid-template-columns: repeat(var(--people), minmax(0, 1fr)); gap: 2px; }
+@media (max-width: 700px) {
+  .respondent-chart table, .respondent-chart tbody { display: block; }
+  .respondent-chart thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .respondent-chart tbody tr { display: grid; grid-template-columns: var(--dot-columns) auto; gap: 3px 8px; padding: 7px 0; border-top: 1px solid var(--rule); }
+  .respondent-chart tbody th { width: auto; grid-column: 1 / -2; }
+  .respondent-chart :is(td,th) { padding: 0; }
+  .respondent-chart tr > td:last-child { grid-column: -2 / -1; grid-row: 1; }
+  .respondent-chart td[data-count]::before { content: attr(data-caption); display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+}
+@media (max-width: 700px) {
+  .dot-group { grid-template-columns: repeat(min(var(--people), 22), minmax(0, 1fr)); }
 }

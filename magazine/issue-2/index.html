@@ -474,9 +474,9 @@
           <figure class="pie-block">
             <figcaption class="pie-title">Gender</figcaption>
             <svg class="pie" viewBox="0 0 120 120" role="img" aria-label="Gender: Women, 28; Men, 21">
-              <g stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"><path class="pie-slice" data-i="0" d="M60 60 L60.00 10.00 A50 50 0 1 0 81.69 105.05 Z" fill="#274F38" style="--dx:-4.87px;--dy:1.11px"><title>Women: 28 of 49</title></path><path class="pie-slice" data-i="1" d="M60 60 L81.69 105.05 A50 50 0 0 0 60.00 10.00 Z" fill="#77977A" style="--dx:4.87px;--dy:-1.11px"><title>Men: 21 of 49</title></path></g>
+              <g stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"><defs><pattern id="pat-men" patternUnits="userSpaceOnUse" width="3.8" height="3.8" patternTransform="rotate(45)"><rect width="3.8" height="3.8" fill="#f8f6f1"/><rect width="1.8" height="3.8" fill="#50473e"/></pattern></defs><path class="pie-slice" data-i="0" d="M60 60 L60.00 10.00 A50 50 0 1 0 81.69 105.05 Z" fill="#50473e" style="--dx:-4.87px;--dy:1.11px"><title>Women: 28 of 49</title></path><path class="pie-slice" data-i="1" d="M60 60 L81.69 105.05 A50 50 0 0 0 60.00 10.00 Z" fill="url(#pat-men)" stroke="#50473e" style="--dx:4.87px;--dy:-1.11px"><title>Men: 21 of 49</title></path></g>
             </svg>
-            <ul class="pie-legend"><li data-i="0" tabindex="0"><i style="background:#274F38"></i>Women <b>28</b></li><li data-i="1" tabindex="0"><i style="background:#77977A"></i>Men <b>21</b></li></ul>
+            <ul class="pie-legend"><li data-i="0" tabindex="0"><i class="dot solid"></i>Women <b>28</b></li><li data-i="1" tabindex="0"><i class="dot striped"></i>Men <b>21</b></li></ul>
           </figure>
           <figure class="pie-block pie-block-wide">
             <figcaption class="pie-title">Role</figcaption>
@@ -488,12 +488,7 @@
         </div>
       </div>
 
-      <div class="stats stats-2">
-        <div class="stat-tile">
-          <span class="stat-n">86%</span>
-          <span class="stat-bar" style="--w:86.49%" aria-hidden="true"></span>
-          <span class="stat-l">of us without children want children someday, or might</span>
-        </div>
+      <div class="stats stats-single">
         <div class="stat-tile">
           <span class="stat-n">88%</span>
           <span class="stat-bar" style="--w:87.50%" aria-hidden="true"></span>
@@ -532,18 +527,25 @@
         </div>
         <div class="chart-panel">
           <h5 class="chart-panel-head">Has your academic career made you postpone, or think about postponing, having children?</h5>
-          <p class="chart-key chart-key-keep">
-            <span><i class="col-w-key"></i>Women (21)</span>
-            <span><i class="col-m-key"></i>Men (11)</span>
-            <span class="chart-key-note">Share of each group, among those who want children or might</span>
+        <div class="respondent-chart postponement-dots">
+          <p class="dot-legend">
+            <span><i class="dot solid"></i>Women</span>
+            <span><i class="dot striped"></i>Men</span>
+            <em>One dot per respondent, filled if they gave this answer.</em>
           </p>
-          <div class="colchart" role="img" aria-label="Has your academic career made you postpone, or think about postponing, having children? Women (21): Yes, significantly 13, Somewhat 5, Not sure 2, No 1. Men (11): Yes, significantly 4, Somewhat 6, Not sure 1, No 0.">
-            <div class="colplot"><div class="cols"><span class="col-bar col-w" style="--h:61.90%" title="Women: 13 of 21"><span class="col-v">62%</span></span><span class="col-bar col-m" style="--h:36.36%" title="Men: 4 of 11"><span class="col-v">36%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:23.81%" title="Women: 5 of 21"><span class="col-v">24%</span></span><span class="col-bar col-m" style="--h:54.55%" title="Men: 6 of 11"><span class="col-v">55%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:9.52%" title="Women: 2 of 21"><span class="col-v">10%</span></span><span class="col-bar col-m" style="--h:9.09%" title="Men: 1 of 11"><span class="col-v">9%</span></span></div><div class="cols"><span class="col-bar col-w" style="--h:4.76%" title="Women: 1 of 21"><span class="col-v">5%</span></span><span class="col-bar col-m" style="--h:0.00%" title="Men: 0 of 11"><span class="col-v">0%</span></span></div></div>
-            <div class="colaxis"><span>Yes, significantly</span><span>Somewhat</span><span>Not sure</span><span>No</span></div>
-          </div>
+          <table aria-label="Postponing parenthood"><thead><tr><th scope="col">Response</th>
+            <th scope="col" data-group-size="21" data-pattern="solid">Women (21)</th>
+            <th scope="col" data-group-size="11" data-pattern="striped">Men (11)</th>
+            <th scope="col">Total</th></tr></thead><tbody>
+            <tr><th scope="row">Yes, significantly</th><td data-count="13">13</td><td data-count="4">4</td><td>17</td></tr>
+            <tr><th scope="row">Somewhat</th><td data-count="5">5</td><td data-count="6">6</td><td>11</td></tr>
+            <tr><th scope="row">Not sure</th><td data-count="2">2</td><td data-count="1">1</td><td>3</td></tr>
+            <tr><th scope="row">No</th><td data-count="1">1</td><td data-count="0">0</td><td>1</td></tr>
+          </tbody></table>
         </div>
         </div>
-        <p class="chart-legend chart-legend-foot">With 21 women and 11 men, a single answer moves a column by five or nine points.</p>
+        </div>
+        <p class="chart-legend chart-legend-foot">Among those who want children or might, 21 women and 11 men answered this question.</p>
       </div>
 
       <!-- ---------------- 2. what holds us back ---------------- -->
@@ -564,72 +566,29 @@
           <span class="chart-num">Figure 2</span>
           <h4 class="chart-title">Biggest concerns</h4>
         </div>
-        <p class="chart-key">
-          <span><i class="lv2"></i>Women (20 answered)</span>
-          <span><i class="lv4"></i>Men (11 answered)</span>
-          <span class="chart-key-note">Bars out of all 31 who answered</span>
-        </p>
-        <div class="rank-rows">
-          <div class="rank-row">
-            <span class="rank-label">Falling behind on publications and career progression</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Falling behind on publications and career progression: picked by 15 of 31 — 11 women, 4 men"><span class="seg lv2" style="--w:35.4839%" title="Falling behind on publications and career progression: Women — 11 of 31"><span class="seg-n">11</span></span><span class="seg lv4" style="--w:12.9032%" title="Falling behind on publications and career progression: Men — 4 of 31"><span class="seg-n">4</span></span></div>
-            <span class="rank-n">15</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Fixed-term contracts and having to move for the next position</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Fixed-term contracts and having to move for the next position: picked by 14 of 31 — 10 women, 4 men"><span class="seg lv2" style="--w:32.2581%" title="Fixed-term contracts and having to move for the next position: Women — 10 of 31"><span class="seg-n">10</span></span><span class="seg lv4" style="--w:12.9032%" title="Fixed-term contracts and having to move for the next position: Men — 4 of 31"><span class="seg-n">4</span></span></div>
-            <span class="rank-n">14</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Age and biological timing</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Age and biological timing: picked by 12 of 31 — 10 women, 2 men"><span class="seg lv2" style="--w:32.2581%" title="Age and biological timing: Women — 10 of 31"><span class="seg-n">10</span></span><span class="seg lv4" style="--w:6.4516%" title="Age and biological timing: Men — 2 of 31"><span class="seg-n">2</span></span></div>
-            <span class="rank-n">12</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Salary and finances</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Salary and finances: picked by 12 of 31 — 6 women, 6 men"><span class="seg lv2" style="--w:19.3548%" title="Salary and finances: Women — 6 of 31"><span class="seg-n">6</span></span><span class="seg lv4" style="--w:19.3548%" title="Salary and finances: Men — 6 of 31"><span class="seg-n">6</span></span></div>
-            <span class="rank-n">12</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Not feeling personally ready</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Not feeling personally ready: picked by 8 of 31 — 5 women, 3 men"><span class="seg lv2" style="--w:16.1290%" title="Not feeling personally ready: Women — 5 of 31"><span class="seg-n">5</span></span><span class="seg lv4" style="--w:9.6774%" title="Not feeling personally ready: Men — 3 of 31"><span class="seg-n">3</span></span></div>
-            <span class="rank-n">8</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Living far from my own family</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Living far from my own family: picked by 6 of 31 — 4 women, 2 men"><span class="seg lv2" style="--w:12.9032%" title="Living far from my own family: Women — 4 of 31"><span class="seg-n">4</span></span><span class="seg lv4" style="--w:6.4516%" title="Living far from my own family: Men — 2 of 31"><span class="seg-n">2</span></span></div>
-            <span class="rank-n">6</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Long hours, deadlines and conference travel</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Long hours, deadlines and conference travel: picked by 6 of 31 — 3 women, 3 men"><span class="seg lv2" style="--w:9.6774%" title="Long hours, deadlines and conference travel: Women — 3 of 31"><span class="seg-n">3</span></span><span class="seg lv4" style="--w:9.6774%" title="Long hours, deadlines and conference travel: Men — 3 of 31"><span class="seg-n">3</span></span></div>
-            <span class="rank-n">6</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Coordinating with my partner&#x27;s career</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Coordinating with my partner&#x27;s career: picked by 6 of 31 — 3 women, 3 men"><span class="seg lv2" style="--w:9.6774%" title="Coordinating with my partner&#x27;s career: Women — 3 of 31"><span class="seg-n">3</span></span><span class="seg lv4" style="--w:9.6774%" title="Coordinating with my partner&#x27;s career: Men — 3 of 31"><span class="seg-n">3</span></span></div>
-            <span class="rank-n">6</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Housing in Tübingen</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Housing in Tübingen: picked by 2 of 31 — 1 women, 1 men"><span class="seg lv2 is-tiny" style="--w:3.2258%" title="Housing in Tübingen: Women — 1 of 31"><span class="seg-n">1</span></span><span class="seg lv4 is-tiny" style="--w:3.2258%" title="Housing in Tübingen: Men — 1 of 31"><span class="seg-n">1</span></span></div>
-            <span class="rank-n">2</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Something else, in their own words</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Something else, in their own words: picked by 2 of 31 — 2 women, 0 men"><span class="seg lv2" style="--w:6.4516%" title="Something else, in their own words: Women — 2 of 31"><span class="seg-n">2</span></span></div>
-            <span class="rank-n">2</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Finding childcare (Kita)</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Finding childcare (Kita): picked by 1 of 31 — 1 women, 0 men"><span class="seg lv2 is-tiny" style="--w:3.2258%" title="Finding childcare (Kita): Women — 1 of 31"><span class="seg-n">1</span></span></div>
-            <span class="rank-n">1</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">How supervisors or colleagues would react</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="How supervisors or colleagues would react: picked by 0 of 31 — 0 women, 0 men"></div>
-            <span class="rank-n">0</span>
-          </div>
+        <div class="respondent-chart">
+          <p class="dot-legend">
+            <span><i class="dot solid"></i>Women</span>
+            <span><i class="dot striped"></i>Men</span>
+            <em>One dot per respondent, filled if they picked it.</em>
+          </p>
+          <table aria-label="Biggest concerns"><thead><tr><th scope="col">Response</th>
+            <th scope="col" data-group-size="20" data-pattern="solid">Women (20)</th>
+            <th scope="col" data-group-size="11" data-pattern="striped">Men (11)</th>
+            <th scope="col">Total</th></tr></thead><tbody>
+            <tr><th scope="row">Falling behind on publications and career progression</th><td data-count="11">11</td><td data-count="4">4</td><td>15</td></tr>
+            <tr><th scope="row">Fixed-term contracts and having to move for the next position</th><td data-count="10">10</td><td data-count="4">4</td><td>14</td></tr>
+            <tr><th scope="row">Age and biological timing</th><td data-count="10">10</td><td data-count="2">2</td><td>12</td></tr>
+            <tr><th scope="row">Salary and finances</th><td data-count="6">6</td><td data-count="6">6</td><td>12</td></tr>
+            <tr><th scope="row">Not feeling personally ready</th><td data-count="5">5</td><td data-count="3">3</td><td>8</td></tr>
+            <tr><th scope="row">Living far from my own family</th><td data-count="4">4</td><td data-count="2">2</td><td>6</td></tr>
+            <tr><th scope="row">Long hours, deadlines and conference travel</th><td data-count="3">3</td><td data-count="3">3</td><td>6</td></tr>
+            <tr><th scope="row">Coordinating with my partner&#x27;s career</th><td data-count="3">3</td><td data-count="3">3</td><td>6</td></tr>
+            <tr><th scope="row">Housing in Tübingen</th><td data-count="1">1</td><td data-count="1">1</td><td>2</td></tr>
+            <tr><th scope="row">Something else, in their own words</th><td data-count="2">2</td><td data-count="0">0</td><td>2</td></tr>
+            <tr><th scope="row">Finding childcare (Kita)</th><td data-count="1">1</td><td data-count="0">0</td><td>1</td></tr>
+            <tr><th scope="row">How supervisors or colleagues would react</th><td data-count="0">0</td><td data-count="0">0</td><td>0</td></tr>
+          </tbody></table>
         </div>
       </div>
 
@@ -824,47 +783,23 @@
           <h4 class="chart-title">What the community could do</h4>
           <p class="chart-say">Select all that apply; 43 answered.</p>
         </div>
-        <div class="rank-rows">
-          <div class="rank-row">
-            <span class="rank-label">A practical guide: Kita, Elterngeld, contracts, paperwork</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="A practical guide: Kita, Elterngeld, contracts, paperwork: 30 of 43"><span class="seg lv2" style="--w:69.7674%" title="A practical guide: Kita, Elterngeld, contracts, paperwork — 30 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">30</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">A babysitting or childcare-sharing network</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="A babysitting or childcare-sharing network: 25 of 43"><span class="seg lv2" style="--w:58.1395%" title="A babysitting or childcare-sharing network — 25 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">25</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Family-friendly events (daytime, kids welcome)</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Family-friendly events (daytime, kids welcome): 21 of 43"><span class="seg lv2" style="--w:48.8372%" title="Family-friendly events (daytime, kids welcome) — 21 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">21</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Conversations between parents and people considering it</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Conversations between parents and people considering it: 14 of 43"><span class="seg lv2" style="--w:32.5581%" title="Conversations between parents and people considering it — 14 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">14</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">More stories like this in TAPPAS</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="More stories like this in TAPPAS: 13 of 43"><span class="seg lv2" style="--w:30.2326%" title="More stories like this in TAPPAS — 13 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">13</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">A parents&#x27; meetup or Slack channel</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="A parents&#x27; meetup or Slack channel: 7 of 43"><span class="seg lv2" style="--w:16.2791%" title="A parents&#x27; meetup or Slack channel — 7 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">7</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Something else, in their own words</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Something else, in their own words: 5 of 43"><span class="seg lv2" style="--w:11.6279%" title="Something else, in their own words — 5 of 43"><span class="seg-n"></span></span></div>
-            <span class="rank-n">5</span>
-          </div>
-          <div class="rank-row">
-            <span class="rank-label">Nothing needed</span>
-            <div class="chart-bar chart-bar-thin" role="img" aria-label="Nothing needed: 0 of 43"></div>
-            <span class="rank-n">0</span>
-          </div>
+        <div class="respondent-chart">
+          <p class="dot-legend">
+            <span><i class="dot solid"></i>Respondents</span>
+            <em>One dot per respondent, filled if they picked it.</em>
+          </p>
+          <table aria-label="What the community could do"><thead><tr><th scope="col">Response</th>
+            <th scope="col" data-group-size="43" data-pattern="solid">Respondents (43)</th>
+            <th scope="col">Total</th></tr></thead><tbody>
+            <tr><th scope="row">A practical guide: Kita, Elterngeld, contracts, paperwork</th><td data-count="30">30</td><td>30</td></tr>
+            <tr><th scope="row">A babysitting or childcare-sharing network</th><td data-count="25">25</td><td>25</td></tr>
+            <tr><th scope="row">Family-friendly events (daytime, kids welcome)</th><td data-count="21">21</td><td>21</td></tr>
+            <tr><th scope="row">Conversations between parents and people considering it</th><td data-count="14">14</td><td>14</td></tr>
+            <tr><th scope="row">More stories like this in TAPPAS</th><td data-count="13">13</td><td>13</td></tr>
+            <tr><th scope="row">A parents&#x27; meetup or Slack channel</th><td data-count="7">7</td><td>7</td></tr>
+            <tr><th scope="row">Something else, in their own words</th><td data-count="5">5</td><td>5</td></tr>
+            <tr><th scope="row">Nothing needed</th><td data-count="0">0</td><td>0</td></tr>
+          </tbody></table>
         </div>
       </div>
 
@@ -1799,7 +1734,6 @@
             <p class="market-link"><a class="arrow-link" href="https://www.krone-tuebingen.de/de/urlaub-in-tuebingen/schokoladenfestival-chocolart" target="_blank" rel="noopener noreferrer">→ krone-tuebingen.de</a></p>
           </article>
         </div>
-        <p class="markets-note">The labels above update with today's date.</p>
       </div>
     </div>
   </section>
