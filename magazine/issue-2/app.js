@@ -1080,3 +1080,32 @@
   })();
 
 })();
+
+// Keep exact counts in the table for assistive technology and script-free readers.
+document.querySelectorAll('.respondent-chart table').forEach(table => {
+  const groups = Array.from(table.querySelectorAll('[data-group-size]'));
+  const columns = groups.map(header => header.dataset.groupSize + 'fr');
+  table.style.setProperty('--dot-columns', columns.join(' '));
+  groups.forEach((header, i) => {
+    const size = Number(header.dataset.groupSize);
+    header.style.width = (63 * size / groups.reduce((sum, group) => sum + Number(group.dataset.groupSize), 0)) + '%';
+    for (const row of table.tBodies[0].rows) {
+      const cell = row.cells[i + 1];
+      const count = Number(cell.dataset.count);
+      const label = count + ' of ' + size;
+      const dots = document.createElement('span');
+      dots.className = 'dot-group';
+      dots.style.setProperty('--people', size);
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', label);
+      dots.title = label;
+      for (let j = 0; j < size; j++) {
+        const dot = document.createElement('i');
+        dot.className = j < count ? 'dot ' + header.dataset.pattern : 'dot';
+        dots.appendChild(dot);
+      }
+      cell.dataset.caption = header.textContent;
+      cell.replaceChildren(dots);
+    }
+  });
+});
